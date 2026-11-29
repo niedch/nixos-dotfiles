@@ -30,7 +30,7 @@
           enable = true;
           src = builtins.fetchGit {
             url = "https://github.com/niedch/dms-obb-timetable.git";
-            rev = "676a4a690d62782b04eb647e5c2e6f81e109bcf8";
+            rev = "fc4b957c6dc5319ac3855e8b44ab7963058fb967";
           };
 
           settings = {
