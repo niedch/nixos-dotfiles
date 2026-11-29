@@ -1,14 +1,3 @@
--- ~/.config/hypr/hyprland.lua
--- Hyprland configuration entrypoint
-
-require("config.autostart")
-require("config.monitors")
-require("config.env")
-require("config.looknfeel")
-require("config.animations")
-require("config.input")
-require("config.rules")
-
 -- Optional DMS modules (safely required in case DMS has not yet generated them)
 local dms_modules = {
     "dms.colors",
@@ -26,3 +15,10 @@ for _, mod in ipairs(dms_modules) do
 end
 
 require("config.keybindings")
+require("config.autostart")
+require("config.monitors")
+require("config.env")
+require("config.looknfeel")
+require("config.animations")
+require("config.input")
+require("config.rules")
