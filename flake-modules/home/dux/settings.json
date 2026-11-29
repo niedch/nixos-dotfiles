@@ -132,6 +132,10 @@
       "rightClickAction": "none",
       "rightWidgets": [
         {
+          "id": "oebbTimetable",
+          "enabled": true
+        },
+        {
           "enabled": true,
           "id": "dockerManager"
         },

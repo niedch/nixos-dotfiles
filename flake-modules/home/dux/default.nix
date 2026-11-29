@@ -25,6 +25,22 @@
         dockerManager.enable = true;
         librepods.enable = true;
         dankCalendarAgenda.enable = true;
+
+        oebbTimetable = {
+          enable = true;
+          src = builtins.fetchGit {
+            url = "https://github.com/niedch/dms-obb-timetable.git";
+            rev = "676a4a690d62782b04eb647e5c2e6f81e109bcf8";
+          };
+
+          settings = {
+            mode = "connection";
+            pollInterval = "60";
+            fromStationJson = builtins.toJSON { id = "1290401"; name = "Wien Hbf (U)"; };
+            toStationJson = builtins.toJSON { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
+            trackedStopsJson = "[]";
+          };
+        };
       };
 
       session = {
