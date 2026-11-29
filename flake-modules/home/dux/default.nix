@@ -23,9 +23,8 @@
 
       plugins = {
         dockerManager.enable = true;
-        dcalUpcoming.enable = true;
         librepods.enable = true;
-        wienerLinien.enable = true;
+        dankCalendarAgenda.enable = true;
       };
 
       session = {

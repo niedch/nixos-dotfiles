@@ -79,8 +79,8 @@
         "clock",
         "weather",
         {
-          "enabled": true,
-          "id": "dcalUpcoming"
+          "id": "dankCalendarAgenda",
+          "enabled": true
         }
       ],
       "clickActionFollowMouse": false,

@@ -84,16 +84,13 @@
       systems = ["x86_64-linux"];
 
       imports = [
-        # Excluded from import-tree by the default `/_` filter.
         ./flake-modules/_lib
 
-        # Everything else under flake-modules/ is a top-level flake-parts module.
         (inputs.import-tree.filterNot
           (lib.hasSuffix ".pkg.nix")
           ./flake-modules)
       ];
 
-      # Available to _lib and to all auto-imported top-level modules.
       _module.args.rootPath = ./.;
     };
 }
