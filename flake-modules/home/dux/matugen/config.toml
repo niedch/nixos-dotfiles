@@ -18,3 +18,8 @@ input_path = '/home/nic/.config/matugen/templates/neovim.lua'
 output_path = '/home/nic/.local/state/nvim/matugen.lua'
 post_hook = 'pkill -SIGUSR1 nvim'
 
+[templates.btop]
+input_path = '/home/nic/.config/matugen/templates/btop.theme'
+output_path = '/home/nic/.local/state/matugen/btop.theme'
+post_hook = 'mkdir -p ~/.config/btop/themes; ln -nfs ~/.local/state/matugen/btop.theme ~/.config/btop/themes/matugen.theme; pkill -USR2 btop || true'
+

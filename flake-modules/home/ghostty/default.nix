@@ -1,16 +1,13 @@
 {...}: {
-  flake.modules.homeManager.home-ghostty = {pkgs, ...}: {
+  flake.modules.homeManager.home-ghostty = {pkgs, ...}: let
+    ghostty-start = pkgs.writeShellScriptBin "ghostty-tmux-start" (builtins.readFile ./tmux-start.sh);
+    ghostty-wrapped = pkgs.writeShellScriptBin "ghostty" ''
+      exec ${pkgs.ghostty}/bin/ghostty --config-file=${./ghostty.config} "$@"
+    '';
+  in {
     home.packages = with pkgs; [
-      ghostty
+      ghostty-wrapped
+      ghostty-start
     ];
-
-    xdg.configFile."ghostty/config" = {
-      source = ./ghostty.config;
-    };
-
-    xdg.configFile."ghostty/tmux-start.sh" = {
-      source = ./tmux-start.sh;
-      executable = true;
-    };
   };
 }

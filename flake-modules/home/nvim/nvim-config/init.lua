@@ -18,7 +18,7 @@ local function source_matugen()
 		dofile(matugen_path)
 	else
 		-- Fallback until matugen has generated a theme at least once.
-		vim.cmd.colorscheme("koyanagi")
+		vim.cmd.colorscheme("default")
 	end
 end
 

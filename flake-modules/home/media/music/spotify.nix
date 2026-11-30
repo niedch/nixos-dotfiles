@@ -9,20 +9,6 @@
         inputs.spicetify-nix.homeManagerModules.spicetify
       ];
 
-      # systemd.user.services.spicetify-css-server = {
-      #   Unit = {
-      #     Description = "Serve Matugen CSS for Spicetify";
-      #     After = [ "graphical-session.target" ];
-      #   };
-      #   Service = {
-      #     ExecStart = "${pkgs.python3}/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory %h/.local/share/matugen-spicetify";
-      #     Restart = "always";
-      #   };
-      #   Install = {
-      #     WantedBy = [ "default.target" ];
-      #   };
-      # };
-
       programs.spicetify = {
         enable = true;
         enabledExtensions = with spicePkgs.extensions; [
