@@ -30,14 +30,28 @@
           enable = true;
           src = builtins.fetchGit {
             url = "https://github.com/niedch/dms-obb-timetable.git";
-            rev = "fc4b957c6dc5319ac3855e8b44ab7963058fb967";
+            rev = "888350e284ca17004d898beee5cb9f7f19a0440d";
           };
 
           settings = {
             mode = "connection";
             pollInterval = "60";
-            fromStationJson = builtins.toJSON { id = "1290401"; name = "Wien Hbf (U)"; };
-            toStationJson = builtins.toJSON { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
+            connectionsJson = builtins.toJSON [
+              {
+                id = "morning";
+                from = { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
+                to = { id = "1290401"; name = "Wien Hbf (U)"; };
+                start = "06:00";
+                end = "09:00";
+              }
+              {
+                id = "afternoon";
+                from = { id = "1290401"; name = "Wien Hbf (U)"; };
+                to = { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
+                start = "15:00";
+                end = "18:00";
+              }
+            ];
             trackedStopsJson = "[]";
           };
         };
