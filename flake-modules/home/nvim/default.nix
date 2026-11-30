@@ -30,7 +30,6 @@
 
       xdg.configFile."nvim" = {
         source = ./nvim-config;
-        recursive = true;
       };
 
       home.file.".config/nvim-lsp-enabled" = lib.mkIf cfg.lsp.enable {

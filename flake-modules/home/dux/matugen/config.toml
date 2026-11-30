@@ -6,5 +6,15 @@ output_path = '/home/nic/Projects/obsidian-vault/.obsidian/snippets/matugen.css'
 
 [templates.ghostty]
 input_path = '/home/nic/.config/matugen/templates/ghostty.ini'
-output_path = '/home/nic/.config/ghostty/themes/matugen'
+output_path = '/home/nic/.local/state/matugen/ghostty.conf'
+
+[templates.tmux]
+input_path = '/home/nic/.config/matugen/templates/tmux-colors.conf'
+output_path = '/home/nic/.local/state/matugen/tmux.conf'
+post_hook = 'tmux source-file ~/.local/state/matugen/tmux.conf 2>/dev/null || true'
+
+[templates.neovim]
+input_path = '/home/nic/.config/matugen/templates/neovim.lua'
+output_path = '/home/nic/.local/state/nvim/matugen.lua'
+post_hook = 'pkill -SIGUSR1 nvim'
 
