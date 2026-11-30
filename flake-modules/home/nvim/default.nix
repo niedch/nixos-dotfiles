@@ -1,6 +1,10 @@
 {...}: {
   flake.modules.homeManager.home-nvim = {config, pkgs, lib, ...}: let
     cfg = config.home.nvim;
+    nvim-wrapped = pkgs.writeShellScriptBin "nvim" ''
+      export NVIM_CONF=${./nvim-config}
+      exec ${pkgs.neovim}/bin/nvim --cmd "set runtimepath^=$NVIM_CONF" -u "$NVIM_CONF/init.lua" "$@"
+    '';
   in {
     options.home.nvim = {
       lsp = {
@@ -11,7 +15,7 @@
     config = {
       home.packages = with pkgs;
         [
-          neovim
+          nvim-wrapped
           ripgrep
           gcc
           tree-sitter
@@ -27,10 +31,6 @@
           python3
           vscode-langservers-extracted
         ];
-
-      xdg.configFile."nvim" = {
-        source = ./nvim-config;
-      };
 
       home.file.".config/nvim-lsp-enabled" = lib.mkIf cfg.lsp.enable {
         text = "";

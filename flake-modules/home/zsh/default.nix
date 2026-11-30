@@ -18,7 +18,6 @@
         export MANPATH="/usr/local/man:$MANPATH"
         export LANG=en_US.UTF-8
         export EDITOR='nvim'
-        export JDTLS_JVM_ARGS="-javaagent:$HOME/.config/nvim/lib/lombok.jar"
 
         export DISABLE_MAGIC_FUNCTIONS="true"
         export DISABLE_AUTO_TITLE="true"
