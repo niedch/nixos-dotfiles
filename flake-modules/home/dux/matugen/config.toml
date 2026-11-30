@@ -23,3 +23,13 @@ input_path = '/home/nic/.config/matugen/templates/btop.theme'
 output_path = '/home/nic/.local/state/matugen/btop.theme'
 post_hook = 'mkdir -p ~/.config/btop/themes; ln -nfs ~/.local/state/matugen/btop.theme ~/.config/btop/themes/matugen.theme; pkill -USR2 btop || true'
 
+[templates.gtk3]
+input_path = '/home/nic/.config/matugen/templates/gtk-colors.css'
+output_path = '/home/nic/.config/gtk-3.0/colors.css'
+post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; if [ "{{mode}}" = "dark" ]; then gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark; else gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3; fi'
+
+[templates.gtk4]
+input_path = '/home/nic/.config/matugen/templates/gtk-colors.css'
+output_path = '/home/nic/.config/gtk-4.0/colors.css'
+post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+

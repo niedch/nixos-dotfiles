@@ -32,6 +32,7 @@
   "acLockTimeout": 300,
   "acPostLockMonitorTimeout": 300,
   "lockBeforeSuspend": false,
+  "matugenTemplateGtk": false,
   "matugenTemplateNiri": false,
   "matugenTemplateMangowc": false,
   "matugenTemplateQt5ct": false,
