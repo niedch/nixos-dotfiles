@@ -4,3 +4,7 @@
 input_path = '/home/nic/.config/matugen/templates/obsidian.css'
 output_path = '/home/nic/Projects/obsidian-vault/.obsidian/snippets/matugen.css'
 
+[templates.ghostty]
+input_path = '/home/nic/.config/matugen/templates/ghostty.ini'
+output_path = '/home/nic/.config/ghostty/themes/matugen'
+

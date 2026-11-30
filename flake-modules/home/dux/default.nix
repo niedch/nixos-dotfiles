@@ -31,7 +31,7 @@
           enable = true;
           src = builtins.fetchGit {
             url = "https://github.com/niedch/dms-obb-timetable.git";
-            rev = "888350e284ca17004d898beee5cb9f7f19a0440d";
+            rev = "519efc1b1411688424034426803f73441222c233";
           };
 
           settings = {
@@ -60,7 +60,7 @@
 
       session = {
         isLightMode = false;
-        wallpaperPath = "/home/nic/.config/dms/wallpapers/malboro-car.jpg";
+        wallpaperPath = "/home/nic/.config/dms/wallpapers/background_4.jpg";
         wallpaperCyclingFolderPath = "/home/nic/.config/dms/wallpapers";
       };
 
