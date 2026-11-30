@@ -1,0 +1,6 @@
+[config]
+
+[templates.obsidian]
+input_path = '/home/nic/.config/matugen/templates/obsidian.css'
+output_path = '/home/nic/Projects/obsidian-vault/.obsidian/snippets/matugen.css'
+

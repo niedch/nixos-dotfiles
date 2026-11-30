@@ -8,6 +8,7 @@
       config.flake.modules.homeManager.home-dux-cursor
       config.flake.modules.homeManager.home-dux-wallpapers
       config.flake.modules.homeManager.home-dux-airpods
+      config.flake.modules.homeManager.home-dux-matugen
     ];
 
     home.sessionVariables.DMS_HIDE_TRAYIDS = "librepods,openpods";
