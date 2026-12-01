@@ -10,6 +10,7 @@
         watchexec
         sops
         nh
+        tack
         pkgs.deploy-rs
       ];
     };

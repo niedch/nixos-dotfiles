@@ -25,7 +25,14 @@
       plugins = {
         dockerManager.enable = true;
         librepods.enable = true;
-        dankCalendarAgenda.enable = true;
+
+        dankCalendarAgenda =  {
+          enable = true;
+          settings = {
+            dynamicWidth = true;
+            barContentWidth = 120;
+          };
+        };
 
         oebbTimetable = {
           enable = true;
