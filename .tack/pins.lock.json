@@ -27,6 +27,14 @@
     "lastModified": 1785349659,
     "public": true
   },
+  "default": {
+    "type": "github",
+    "owner": "nix-systems",
+    "repo": "default",
+    "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+    "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+    "lastModified": 1791244623
+  },
   "deploy-rs": {
     "type": "github",
     "owner": "serokell",
@@ -58,9 +66,9 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-calendar",
-    "rev": "d3a764672f3e62848c3579d90a284e743acbc601",
-    "narHash": "sha256-VPITp/o8orfFLUbu88odbQiTUxKjveaDQzPqfTMVByA=",
-    "lastModified": 1796062022,
+    "rev": "02ae2d8d0ea66213777e4ae1e3801b2f63b5114e",
+    "narHash": "sha256-2FkOyCo3W7oK4cSXrQwi/I4LATcQGNZHalOuQ393vOo=",
+    "lastModified": 1796140362,
     "public": true
   },
   "dux-greeter": {
@@ -72,6 +80,14 @@
     "lastModified": 1795995163,
     "public": true
   },
+  "dux-qml-common": {
+    "type": "github",
+    "owner": "duxlabs-dev",
+    "repo": "dux-qml-common",
+    "rev": "81ab27c55fece59670b2ae2473f7b3f3a55b4d61",
+    "narHash": "sha256-B4wNt7DumiM34wOANK15QSTUm8X3miQIA9lKkNh8Aps=",
+    "lastModified": 1795893462
+  },
   "flake-parts": {
     "type": "github",
     "owner": "hercules-ci",
@@ -80,6 +96,14 @@
     "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
     "lastModified": 1793576659,
     "public": true
+  },
+  "flake-utils": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "flake-utils",
+    "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+    "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+    "lastModified": 1791914995
   },
   "home-manager": {
     "type": "github",
@@ -130,9 +154,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
-    "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
-    "lastModified": 1795958226,
+    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+    "lastModified": 1796139414,
     "public": true
   },
   "nixpkgs": {
