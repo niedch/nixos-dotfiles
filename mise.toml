@@ -28,14 +28,6 @@ arg "<target>" help="SSH target (user@host)"
 '''
 run = "nh os switch . -H ${usage_host?} --target-host ${usage_target?} --fallback"
 
-[tasks.switch-all-hosts]
-description = "Build and deploy to all hosts"
-run = [
-  "mise run build laptop",
-  "mise run remote-switch dobby nic@dobby",
-  "mise run remote-switch raspberry-pi nic@rpi",
-]
-
 [tasks.deploy]
 description = "Deploy configuration to a host using deploy-rs (e.g. dobby, raspberry-pi, desktop, laptop)"
 usage = '''arg "<host>" help="Host node name to deploy (e.g. dobby, raspberry-pi, desktop, laptop)"'''
@@ -52,16 +44,6 @@ run = "deploy --groups servers"
 [tasks.deploy-desktops]
 description = "Deploy to desktop and laptop using deploy-rs"
 run = "deploy --groups desktops"
-
-[tasks.rebuild]
-description = "Stage all changes, generate commit message, open editor to commit, and push"
-usage = '''arg "<host>" help="Host configuration name"'''
-run = '''
-git add .
-msg=$(mise run commit-with-gen)
-git commit -e -m "$msg"
-mise run switch ${usage_host?}
-'''
 
 [tasks.cleanup]
 description = "Garbage-collect old NixOS generations and unreferenced store paths"
@@ -80,35 +62,3 @@ run = [
 [tasks.update]
 description = "Update all tack-pinned inputs"
 run = "tack update"
-
-[tasks.commit-with-gen]
-description = "Generate a commit message prepended with the next NixOS generation number using Gemini"
-run = '''
-current_gen=$(sudo nix-env -p /nix/var/nix/profiles/system --list-generations 2>/dev/null | grep -E '^\s*[0-9]' | tail -1 | awk '{print $1}')
-if [ -z "$current_gen" ]; then
-  echo "Could not determine current NixOS generation" >&2
-  exit 1
-fi
-next_gen=$((current_gen + 1))
-message=$(mise run commit-message 2>/dev/null)
-echo "generation ${next_gen}: ${message}"
-'''
-
-[tasks.commit-message]
-description = "Summarize git diff into a commit message using Gemini API"
-run = '''
-diff=$(git diff --cached 2>/dev/null || git diff)
-if [ -z "$diff" ]; then
-  echo "No diff found (staged or unstaged)" >&2
-  exit 1
-fi
-curl -s "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d "$(jq -n --arg diff "$diff" '{
-    contents: [{
-      parts: [{
-        text: ("Write a concise conventional commit message summarizing the following git diff. Output only the commit message, no markdown formatting or code fences:\n\n" + $diff)
-      }]
-    }]
-  }')" | jq -r '.candidates[0].content.parts[0].text'
-'''
