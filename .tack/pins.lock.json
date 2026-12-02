@@ -3,6 +3,7 @@
     "comd": "github:niedch/comd",
     "deploy-rs": "github:serokell/deploy-rs",
     "dms": "github:duxlabs-dev/dux-shell/stable",
+    "dms-obb-timetable": "github:niedch/dms-obb-timetable",
     "dms-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "dux-calendar": "github:duxlabs-dev/dux-calendar",
     "dux-greeter": "github:duxlabs-dev/dux-greeter",
@@ -51,6 +52,19 @@
     "rev": "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8",
     "narHash": "sha256-D8Ps69xp345EKBDqgznn5kDeb2UEOtNX5+wChMKGBDo=",
     "lastModified": 1794152448,
+    "public": true
+  },
+  "dms-obb-timetable": {
+    "type": "github",
+    "owner": "niedch",
+    "repo": "dms-obb-timetable",
+    "rev": "519efc1b1411688424034426803f73441222c233",
+    "narHash": "sha256-cNiZUFYCBq3QlrmJqm8JafzI6qNFV27pejhG8CA2lwc=",
+    "lastModified": 1796029779,
+    "archive": {
+      "hash": "sha256-GFQUF94nC3x/Y70KqXbNnyB59GJbV2Ve2GXMDCzaqYM=",
+      "outHash": "sha256-8e1U/lH5HJHxndPnwyhd4aoMu9qJ/tZ3CnEuZlxPC44="
+    },
     "public": true
   },
   "dms-plugin-registry": {

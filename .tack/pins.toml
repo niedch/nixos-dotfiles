@@ -76,6 +76,10 @@ url = "github:duxlabs-dev/dux-shell/stable"
 [inputs.dms.follows]
 nixpkgs = "nixpkgs"
 
+[inputs.dms-obb-timetable]
+url = "github:niedch/dms-obb-timetable"
+type = "fetch"
+
 [inputs.dms-plugin-registry]
 url = "github:duxlabs-dev/dux-plugin-registry"
 

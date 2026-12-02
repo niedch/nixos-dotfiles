@@ -1,14 +1,9 @@
 {
   description = "Multi-host NixOS dotfiles and configuration";
 
-  outputs =
-    { self, ... }@args:
+  outputs = { self, ... }:
     let
-      inputs =
-        (import ./.tack) {
-          overrides = args.tackOverrides or { };
-        }
-        // { inherit self; };
+      inputs = import ./.tack;
       lib = inputs.nixpkgs.lib;
     in
     inputs.flake-parts.lib.mkFlake {
