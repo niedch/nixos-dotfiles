@@ -14,6 +14,7 @@
 systems = "default"
 dank-qml-common = "dux-qml-common"
 flake-utils = ["utils"]
+nixpkgs = "nixpkgs"
 
 # recursively omit selected upstream inputs from every top-level pin
 [omit_inputs]
@@ -61,20 +62,11 @@ flake-utils = ["utils"]
 [inputs.comd]
 url = "github:niedch/comd"
 
-[inputs.comd.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.deploy-rs]
 url = "github:serokell/deploy-rs"
 
-[inputs.deploy-rs.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.dms]
 url = "github:duxlabs-dev/dux-shell/stable"
-
-[inputs.dms.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.dms-obb-timetable]
 url = "github:niedch/dms-obb-timetable"
@@ -83,32 +75,17 @@ type = "fetch"
 [inputs.dms-plugin-registry]
 url = "github:duxlabs-dev/dux-plugin-registry"
 
-[inputs.dms-plugin-registry.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.dux-calendar]
 url = "github:duxlabs-dev/dux-calendar"
-
-[inputs.dux-calendar.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.dux-greeter]
 url = "github:duxlabs-dev/dux-greeter"
 
-[inputs.dux-greeter.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
 
-[inputs.flake-parts.follows]
-nixpkgs-lib = "nixpkgs"
-
 [inputs.home-manager]
 url = "github:nix-community/home-manager/master"
-
-[inputs.home-manager.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
@@ -116,26 +93,14 @@ url = "github:denful/import-tree"
 [inputs.mux-session]
 url = "github:niedch/mux-session"
 
-[inputs.mux-session.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.nix-lazy-apps]
 url = "github:niedch/nix-lazy-apps"
-
-[inputs.nix-lazy-apps.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.nixflix]
 url = "github:kiriwalawren/nixflix"
 
-[inputs.nixflix.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware"
-
-[inputs.nixos-hardware.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixpkgs-unstable"
@@ -143,17 +108,8 @@ url = "github:NixOS/nixpkgs/nixpkgs-unstable"
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
 
-[inputs.sops-nix.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.speedtest-tracker]
 url = "github:niedch/speedtest-tracker"
 
-[inputs.speedtest-tracker.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.spicetify-nix]
 url = "github:Gerg-L/spicetify-nix"
-
-[inputs.spicetify-nix.follows]
-nixpkgs = "nixpkgs"
