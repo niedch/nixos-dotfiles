@@ -40,10 +40,9 @@
     "type": "github",
     "owner": "serokell",
     "repo": "deploy-rs",
-    "rev": "dcc5dde3edaccd5accc6d1e99f1cccd8718fffc3",
-    "narHash": "sha256-+6Ox2II8xsxBLgtvJ2i7Ho+6wB1tISVt3MfhS0BmlEA=",
-    "lastModified": 1796144465,
-    "public": true
+    "rev": "34e1c5895f8bfd00e2dfb12548c0041407dce717",
+    "narHash": "sha256-ea7wYJkqFgqdr4+mw1XCdykljxRPCiLioTpwLPr5jXg=",
+    "lastModified": 1796424812
   },
   "dms": {
     "type": "github",
@@ -71,36 +70,33 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "67acf3a21c4cd882883091d2cd7bf03aa9647fd8",
-    "narHash": "sha256-5JeBkQA5feReA7+CJjVHEuOwcV93HEwtgEqy712WSP8=",
-    "lastModified": 1796190285,
-    "public": true
+    "rev": "614ffaa677204c145bc0a73f9728507ebdd6b5d4",
+    "narHash": "sha256-puVNPOZHmZRErHqr4JksPQU0mRRLFFiehQJuf6fc7ts=",
+    "lastModified": 1796447839
   },
   "dux-calendar": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-calendar",
-    "rev": "02ae2d8d0ea66213777e4ae1e3801b2f63b5114e",
-    "narHash": "sha256-2FkOyCo3W7oK4cSXrQwi/I4LATcQGNZHalOuQ393vOo=",
-    "lastModified": 1796140362,
-    "public": true
+    "rev": "4a919fb9d3242d3c5ef61dcfc18b74483322591e",
+    "narHash": "sha256-XFqflChZaMJlbvTM6aj7iV2ah48kY3NI0m0dvKpzckA=",
+    "lastModified": 1796377513
   },
   "dux-greeter": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-greeter",
-    "rev": "d332a3e639cfa5e2b6468c95f251784ef74aa0f8",
-    "narHash": "sha256-czVAgs0gCHapeqiYo8va83XUI+rjtd9aRwFaMoje7eU=",
-    "lastModified": 1795995163,
-    "public": true
+    "rev": "f35ad0ac03e0848ab6dbc3811beba2c156d4104f",
+    "narHash": "sha256-UjYb4LHbfptIZQ4IDMrRsw+rGARGHQHdA7KOz1CGtXs=",
+    "lastModified": 1796377570
   },
   "dux-qml-common": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-qml-common",
-    "rev": "81ab27c55fece59670b2ae2473f7b3f3a55b4d61",
-    "narHash": "sha256-B4wNt7DumiM34wOANK15QSTUm8X3miQIA9lKkNh8Aps=",
-    "lastModified": 1795893462
+    "rev": "3447923f5e95a679e0eb357decb8f57260e6c31c",
+    "narHash": "sha256-CsfWwb7kHHWnNzERWIPTyE+TRL2vzJwXb2CeI26jpa4=",
+    "lastModified": 1796377165
   },
   "flake-parts": {
     "type": "github",
@@ -123,10 +119,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "877b0e8cbd1f7c53fd534578a9460ab82eb09cc8",
-    "narHash": "sha256-QDTtyrKurbst6a/21bVTcRs9Ag7zOe19q+78gf2pDMk=",
-    "lastModified": 1796197582,
-    "public": true
+    "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+    "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+    "lastModified": 1796442876
   },
   "import-tree": {
     "type": "github",
@@ -159,10 +154,9 @@
     "type": "github",
     "owner": "kiriwalawren",
     "repo": "nixflix",
-    "rev": "8bc315b792d19962fcb51f99b2ae2259a5062d4e",
-    "narHash": "sha256-2LoXbp8VUZk3zm6yV4ZFMXQeYJjc7l6IXbk4lK5LjG0=",
-    "lastModified": 1796069439,
-    "public": true
+    "rev": "25a7853cd401f71718778943cf2546324e873df0",
+    "narHash": "sha256-PPWcGw1rvE6zJIe5RQentGeDhV2EEgl8GnRDsjc7VGQ=",
+    "lastModified": 1796399153
   },
   "nixos-hardware": {
     "type": "github",
@@ -177,19 +171,17 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "19160084b0cc42000496021458929aa1b5c34f81",
-    "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
-    "lastModified": 1796052521,
-    "public": true
+    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+    "lastModified": 1796090349
   },
   "sops-nix": {
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
-    "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
-    "lastModified": 1795471345,
-    "public": true
+    "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+    "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+    "lastModified": 1796303628
   },
   "speedtest-tracker": {
     "type": "github",
