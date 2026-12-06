@@ -70,33 +70,33 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "614ffaa677204c145bc0a73f9728507ebdd6b5d4",
-    "narHash": "sha256-puVNPOZHmZRErHqr4JksPQU0mRRLFFiehQJuf6fc7ts=",
-    "lastModified": 1796447839
+    "rev": "2ebb5a6a7a7e3858ec7416864a43f41d7e089114",
+    "narHash": "sha256-lmfNI1m2TUBUpJqk831Mi2RxZ7+BHIZN6FR30jvUhYg=",
+    "lastModified": 1796532950
   },
   "dux-calendar": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-calendar",
-    "rev": "4a919fb9d3242d3c5ef61dcfc18b74483322591e",
-    "narHash": "sha256-XFqflChZaMJlbvTM6aj7iV2ah48kY3NI0m0dvKpzckA=",
-    "lastModified": 1796377513
+    "rev": "eb09e0df20d3e34bbfee838489dfd356e79e9a5a",
+    "narHash": "sha256-OHAoK4BU1xKIvMrU3Ea3lSRFWlD0no5tgu8S6TEMj9k=",
+    "lastModified": 1796529137
   },
   "dux-greeter": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-greeter",
-    "rev": "f35ad0ac03e0848ab6dbc3811beba2c156d4104f",
-    "narHash": "sha256-UjYb4LHbfptIZQ4IDMrRsw+rGARGHQHdA7KOz1CGtXs=",
-    "lastModified": 1796377570
+    "rev": "7d7214c02f629ed0149884afb73062879fa922b4",
+    "narHash": "sha256-S9fxpIT0Z4XdNjtLQfUqigrNCF2zwyzAYrwYdpAwGe8=",
+    "lastModified": 1796529152
   },
   "dux-qml-common": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-qml-common",
-    "rev": "3447923f5e95a679e0eb357decb8f57260e6c31c",
-    "narHash": "sha256-CsfWwb7kHHWnNzERWIPTyE+TRL2vzJwXb2CeI26jpa4=",
-    "lastModified": 1796377165
+    "rev": "80955641e46dfefdd34fea3b9c554481ca360b16",
+    "narHash": "sha256-8XgFhHkco2husZuzzZfRH3kvXZus0c5F+yCKXsctpkQ=",
+    "lastModified": 1796528589
   },
   "flake-parts": {
     "type": "github",
@@ -119,9 +119,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
-    "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
-    "lastModified": 1796442876
+    "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+    "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+    "lastModified": 1796531898
   },
   "import-tree": {
     "type": "github",
@@ -171,9 +171,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
-    "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
-    "lastModified": 1796090349
+    "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+    "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+    "lastModified": 1796122893
   },
   "sops-nix": {
     "type": "github",
