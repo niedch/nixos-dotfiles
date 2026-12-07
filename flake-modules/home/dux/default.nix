@@ -36,7 +36,10 @@
 
         oebbTimetable = {
           enable = true;
-          src = inputs.dms-obb-timetable;
+          src = builtins.fetchGit {
+            url = "https://github.com/niedch/dms-obb-timetable.git";
+            rev = "519efc1b1411688424034426803f73441222c233";
+          };
 
           settings = {
             mode = "connection";
