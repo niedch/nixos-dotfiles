@@ -20,6 +20,7 @@
     dux-calendar   = { url = "github:duxlabs-dev/dux-calendar"; inputs.nixpkgs.follows = "nixpkgs"; };
     dux-greeter    = { url = "github:duxlabs-dev/dux-greeter";  inputs.nixpkgs.follows = "nixpkgs"; };
     spicetify-nix  = { url = "github:Gerg-L/spicetify-nix";    inputs.nixpkgs.follows = "nixpkgs"; };
+    screepy = { url = "github:erencanucarr/screepy";  inputs.nixpkgs.follows = "nixpkgs"; };
   };
   /*nixfmt:enable*/
 

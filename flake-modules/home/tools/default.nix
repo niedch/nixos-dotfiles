@@ -8,6 +8,7 @@
       home-tools-docker
       home-tools-development
       home-tools-zip
+      home-tools-screepy
     ];
   };
 }

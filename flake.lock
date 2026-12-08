@@ -495,9 +495,30 @@
         "nixflix": "nixflix",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "screepy": "screepy",
         "sops-nix": "sops-nix",
         "speedtest-tracker": "speedtest-tracker",
         "spicetify-nix": "spicetify-nix"
+      }
+    },
+    "screepy": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796675046,
+        "narHash": "sha256-C4ULc2jqSIB2ePUOKVJ5W1mlyuxyZz9Gwc2bef+19Po=",
+        "owner": "erencanucarr",
+        "repo": "screepy",
+        "rev": "5e28fffa53c4b2326757ab5e2e7b972008b287ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "erencanucarr",
+        "repo": "screepy",
+        "type": "github"
       }
     },
     "sops-nix": {
