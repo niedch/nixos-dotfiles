@@ -12,6 +12,18 @@
       config.flake.modules.nixos.server-openssh
       config.flake.modules.nixos.server-homebridge
       ../../hosts/rpi
+      ({pkgs, ...}: {
+        # dix enables `nh os switch --target-host` remote diffing. The Pis
+        # skip the `common` bundle, so dix is added here explicitly.
+        environment.systemPackages = [pkgs.dix];
+        services.homebridge-toggles = {
+          enable = true;
+          bridgeUsername = "02:3D:E3:CE:30:01";
+          bridgePin = "447-29-381";
+          usb = {};
+          downloader = {};
+        };
+      })
     ];
     home = config.flake.modules.homeManager.home-server;
   };

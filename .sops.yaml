@@ -3,6 +3,7 @@ keys:
   - &host_laptop age1z4mv8yv6xaht54e9a4ryyg4z6dvf26ngz4zdtvn62mrxp2ewuadqlnc8dz
   - &host_vm age16q0t68ehuldfkmqte2kpa9pj4hpjdh05fnczqr0wgrzqy4up8swq74ar8g
   - &host_rpi age1zpq27cmrclffrh6jyuxnnfwtafuqvdgl7tartcdystgzxm6eue7sgatuyr
+  - &host_rpi2 age1ska2ncmc5946wg2tz9prlgcks8kl3wn7q2ldjzmts467ntwgs42snpk508
   - &host_dobby age1nmp02p66tanun20d72fvr59fslfnadktl7faxha3nghq22437f9qlkwa93
   - &host_desktop age1l93rkfps2r74elnnnt5f8k2welfsq5372rtfn889mvsp6f405ayqnpj988
 
@@ -16,3 +17,4 @@ creation_rules:
           - *host_rpi
           - *host_dobby
           - *host_desktop
+          - *host_rpi2

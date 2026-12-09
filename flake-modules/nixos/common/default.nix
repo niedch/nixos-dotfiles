@@ -23,6 +23,6 @@
 
     programs.nix-ld.enable = true;
 
-    environment.systemPackages = [pkgs.acl];
+    environment.systemPackages = [pkgs.acl pkgs.dix];
   };
 }

@@ -4,7 +4,7 @@ ACTION=$1
 CHAR=$3
 VALUE=$4
 
-QBIT_HOST="http://dobby:8282"
+QBIT_HOST="${QBIT_HOST:-http://dobby:8282}"
 SECRET_FILE="/run/secrets/qbittorrent/password"
 STATE_FILE="/var/lib/homebridge/qbittorrent_download_state"
 

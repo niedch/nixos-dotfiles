@@ -9,6 +9,7 @@
     users.users.nic = {
       description = "Christoph Niederer";
       isNormalUser = true;
+      linger = true;
       extraGroups = ["networkmanager" "wheel" "docker" "video" "greeter"];
       shell = pkgs.zsh;
       openssh.authorizedKeys.keys = [

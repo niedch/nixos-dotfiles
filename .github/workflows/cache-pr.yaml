@@ -14,7 +14,7 @@ jobs:
     runs-on: [self-hosted, nix, harmonia]
     strategy:
       matrix:
-        host: [laptop, raspberry-pi, dobby, desktop]
+        host: [laptop, raspberry-pi, raspberry-pi2, dobby, desktop]
     steps:
       - uses: actions/checkout@v7
       - run: nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" --print-out-paths --profile "/nix/var/nix/profiles/per-user/runner/cache-${{ matrix.host }}" --accept-flake-config --fallback

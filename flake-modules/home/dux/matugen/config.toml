@@ -33,3 +33,8 @@ input_path = '/home/nic/.config/matugen/templates/gtk-colors.css'
 output_path = '/home/nic/.config/gtk-4.0/colors.css'
 post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
 
+[templates.screepy]
+input_path = '/home/nic/.config/matugen/templates/screepy.toml'
+output_path = '~/.config/screepy/config.toml'
+post_hook = 'screepy reload 2>/dev/null || true'
+
