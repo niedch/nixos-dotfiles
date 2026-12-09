@@ -60,6 +60,7 @@
       "harmony": 0.1
     }
   },
+  "osdPosition": 7,
   "barConfigs": [
     {
       "attachToScreenEdge": false,
