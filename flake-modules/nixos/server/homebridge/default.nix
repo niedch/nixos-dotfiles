@@ -196,8 +196,7 @@
 
         systemd.services.usb-default-off = {
           description = "Turn off all USB ports at boot (default off)";
-          after = ["network.target"];
-          before = ["homebridge.service"];
+          after = ["homebridge.service"];
           wantedBy = ["multi-user.target"];
           serviceConfig = {
             Type = "oneshot";
