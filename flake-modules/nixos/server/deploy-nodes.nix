@@ -32,7 +32,7 @@
 
     config = lib.mkIf cfg.enable {
       programs.ssh.extraConfig = ''
-        Host desktop laptop rpi dobby raspberry-pi raspberry-pi2
+        Host desktop laptop rpi rpi2 dobby
           StrictHostKeyChecking no
           UserKnownHostsFile /dev/null
           GlobalKnownHostsFile /dev/null
