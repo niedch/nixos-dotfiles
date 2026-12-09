@@ -3,7 +3,6 @@
     modules = [
       inputs.nixos-hardware.nixosModules.raspberry-pi-3
       config.flake.modules.nixos.common-sops
-      config.flake.modules.nixos.common-ssh
       config.flake.modules.nixos.common-users
       config.flake.modules.nixos.common-cache-config
       config.flake.modules.nixos.common-nix-gc

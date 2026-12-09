@@ -10,6 +10,7 @@
         type = lib.types.listOf lib.types.str;
         default = [
           "raspberry-pi"
+          "raspberry-pi2"
           "dobby"
           "desktop"
         ];
@@ -31,7 +32,7 @@
 
     config = lib.mkIf cfg.enable {
       programs.ssh.extraConfig = ''
-        Host desktop laptop rpi dobby raspberry-pi
+        Host desktop laptop rpi dobby raspberry-pi raspberry-pi2
           StrictHostKeyChecking no
           UserKnownHostsFile /dev/null
           GlobalKnownHostsFile /dev/null
