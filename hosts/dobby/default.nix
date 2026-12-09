@@ -55,7 +55,7 @@
 
   services.deploy-nodes = {
     enable = true;
-    nodes = ["raspberry-pi" "dobby" "desktop" "laptop"];
+    nodes = ["raspberry-pi" "raspberry-pi2" "dobby" "desktop" "laptop"];
     schedule = "04:00";
   };
 

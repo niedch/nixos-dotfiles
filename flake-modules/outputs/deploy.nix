@@ -55,6 +55,16 @@ in
         };
       };
 
+      raspberry-pi2 = {
+        hostname = "rpi2";
+        groups = [ "servers" ];
+        profiles.system = {
+          user = "root";
+          sshUser = "nic";
+          path = activateNode nodes.raspberry-pi2;
+        };
+      };
+
       desktop = {
         hostname = "desktop";
         groups = [ "desktops" ];
