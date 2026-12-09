@@ -10,21 +10,20 @@
 
     # Root helper that toggles power to all USB ports via uhubctl. Cmd4 calls
     # this via sudo, because controlling hub port power is root-only.
+    usbTargets = cfg.usb.targets;
+    firstTarget = lib.head usbTargets;
+    firstPort = lib.head (lib.splitString "-" firstTarget.ports);
+
     usbToggleScript = pkgs.writeShellScript "usb-toggle" ''
       ACTION=$1
       CHAR=$3
       VALUE=$4
-      HUB="${cfg.usb.hub}"
-      PORT="${cfg.usb.port}"
 
       if [ "$ACTION" = "Set" ] && [ "$CHAR" = "On" ]; then
-        if [ "$VALUE" = "1" ]; then
-          ${pkgs.uhubctl}/bin/uhubctl -l "$HUB" -p "$PORT" -a 1
-        else
-          ${pkgs.uhubctl}/bin/uhubctl -l "$HUB" -p "$PORT" -a 0
-        fi
+        if [ "$VALUE" = "1" ]; then ACT=1; else ACT=0; fi
+        ${lib.concatMapStringsSep "; " (t: "${pkgs.uhubctl}/bin/uhubctl -l '${t.hub}' -p '${t.ports}' -a $ACT") usbTargets}
       elif [ "$ACTION" = "Get" ] && [ "$CHAR" = "On" ]; then
-        if ${pkgs.uhubctl}/bin/uhubctl -l "$HUB" -p "$PORT" 2>/dev/null | grep -q "Port $PORT:.*off"; then
+        if ${pkgs.uhubctl}/bin/uhubctl -l '${firstTarget.hub}' -p '${firstPort}' 2>/dev/null | grep -q 'off'; then
           echo 0
         else
           echo 1
@@ -78,15 +77,26 @@
       usb = lib.mkOption {
         type = lib.types.nullOr (lib.types.submodule {
           options = {
-            hub = lib.mkOption {
-              type = lib.types.str;
-              default = "1-1";
-              description = "uhubctl hub location (1-1 on Raspberry Pi 3B+).";
-            };
-            port = lib.mkOption {
-              type = lib.types.str;
-              default = "2";
-              description = "uhubctl port that gates all USB ports (port 2 on Raspberry Pi 3B+).";
+            targets = lib.mkOption {
+              type = lib.types.listOf (lib.types.submodule {
+                options = {
+                  hub = lib.mkOption {
+                    type = lib.types.str;
+                    example = "1-1";
+                    description = "uhubctl hub location.";
+                  };
+                  ports = lib.mkOption {
+                    type = lib.types.str;
+                    example = "2-3";
+                    description = "uhubctl port number or range. Ethernet is port 1 on each hub and is left powered.";
+                  };
+                };
+              });
+              default = [
+                {hub = "1-1"; ports = "2-3";}
+                {hub = "1-1.1"; ports = "2-3";}
+              ];
+              description = "uhubctl hub/port targets for the physical USB sockets.";
             };
             name = lib.mkOption {
               type = lib.types.str;
@@ -193,7 +203,7 @@
             RemainAfterExit = true;
           };
           script = ''
-            ${pkgs.uhubctl}/bin/uhubctl -l ${cfg.usb.hub} -p ${cfg.usb.port} -a 0
+            ${lib.concatMapStringsSep "; " (t: "${pkgs.uhubctl}/bin/uhubctl -l '${t.hub}' -p '${t.ports}' -a 0") usbTargets}
           '';
         };
       })

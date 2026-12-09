@@ -1,7 +1,7 @@
-{config, mkNixosSystem, ...}: {
+{config, mkNixosSystem, inputs, ...}: {
   flake.nixosConfigurations.raspberry-pi2 = mkNixosSystem {
     modules = [
-      # inputs.nixos-hardware.nixosModules.raspberry-pi-3
+      inputs.nixos-hardware.nixosModules.raspberry-pi-3
       config.flake.modules.nixos.common-sops
       config.flake.modules.nixos.common-ssh
       config.flake.modules.nixos.common-users

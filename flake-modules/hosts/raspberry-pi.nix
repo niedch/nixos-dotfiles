@@ -20,7 +20,7 @@
           enable = true;
           bridgeUsername = "02:3D:E3:CE:30:01";
           bridgePin = "447-29-381";
-          usb = {};
+          usb = {targets = [{hub = "1-1"; ports = "2-5";}];};
           downloader = {};
         };
       })
