@@ -13,6 +13,7 @@
     usbTargets = cfg.usb.targets;
     firstTarget = lib.head usbTargets;
     firstPort = lib.head (lib.splitString "-" firstTarget.ports);
+    usbOffCommand = lib.concatMapStringsSep "; " (t: "${pkgs.uhubctl}/bin/uhubctl -l '${t.hub}' -p '${t.ports}' -a 0 -r 100") usbTargets;
 
     usbToggleScript = pkgs.writeShellScript "usb-toggle" ''
       ACTION=$1
@@ -203,7 +204,7 @@
             RemainAfterExit = true;
           };
           script = ''
-            ${lib.concatMapStringsSep "; " (t: "${pkgs.uhubctl}/bin/uhubctl -l '${t.hub}' -p '${t.ports}' -a 0") usbTargets}
+            ${usbOffCommand}
           '';
         };
       })
