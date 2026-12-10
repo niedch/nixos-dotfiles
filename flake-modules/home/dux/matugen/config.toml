@@ -38,3 +38,7 @@ input_path = '/home/nic/.config/matugen/templates/screepy.toml'
 output_path = '~/.config/screepy/config.toml'
 post_hook = 'screepy reload 2>/dev/null || true'
 
+[templates.graphite]
+input_path = '/home/nic/.config/matugen/templates/graphite.css'
+output_path = '~/.config/millennium/quick.css'
+

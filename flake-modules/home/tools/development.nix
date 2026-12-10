@@ -12,6 +12,9 @@
       nodejs
       python3
       gnumake
+
+      # Markdown viewer
+      leaf-markdown-viewer
     ];
   };
 }

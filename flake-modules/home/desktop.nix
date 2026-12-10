@@ -14,6 +14,7 @@
       home-ssh
       home-agents
       home-media
+      home-steam-theme
     ];
 
     programs.home-manager.enable = true;

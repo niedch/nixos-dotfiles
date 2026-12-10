@@ -1,9 +1,6 @@
 {...}: {
   flake.modules.nixos.desktop-steam = {config, pkgs, lib, ...}: let
     steamLauncher = pkgs.writeShellScriptBin "steam-launcher" ''
-      # Apply Adwaita Steam theme headlessly before launching Steam
-      ${pkgs.adwsteamgtk}/bin/adwaita-steam-gtk -i >/dev/null 2>&1 || true
-
       exec ${
         if config.hardware.nvidia.prime.offload.enable
         then "nvidia-offload "
@@ -24,6 +21,7 @@
     programs.gamescope.enable = true;
     programs.steam = {
       enable = true;
+      package = pkgs.steamWithMillennium;
       extraCompatPackages = with pkgs; [
         proton-ge-bin
       ];
