@@ -34,6 +34,12 @@
     options = ["nofail"];
   };
 
+  fileSystems."/mnt/hdd2" = {
+    device = "/dev/disk/by-uuid/600d06df-847e-4a3a-a020-bc3277d767fd";
+    fsType = "ext4";
+    options = ["nofail"];
+  };
+
   swapDevices = [
     {device = "/dev/disk/by-uuid/7fd88673-ec01-42d6-b12f-fce906820214";}
   ];
