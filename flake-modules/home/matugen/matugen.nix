@@ -1,7 +1,8 @@
 {...}: {
-  flake.modules.homeManager.home-dux-matugen = { lib, pkgs, ... }: {
+  flake.modules.homeManager.home-matugen = { lib, pkgs, ... }: {
     home.packages = with pkgs; [
       matugen
+      adw-gtk3
     ];
 
     xdg.configFile."matugen/config.toml".source = ./config.toml;

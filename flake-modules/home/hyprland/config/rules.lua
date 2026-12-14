@@ -1,26 +1,26 @@
--- DMS layer rules
+-- Noctalia layer rules
 hl.layer_rule({
-    name  = "dms-no-anim",
+    name  = "noctalia-no-anim",
     match = {
-        namespace = "^dms:.*$",
+        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
     },
     no_anim = true,
 })
 
 hl.layer_rule({
-    name  = "dms-blur",
+    name  = "noctalia-blur",
     match = {
-        namespace = "^dms:.*$",
+        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
     },
     ignore_alpha = 0.2,
     blur         = true,
     blur_popups  = true,
 })
 
--- DMS window rules
+-- Noctalia window rules
 hl.window_rule({
-    name  = "dms-floating",
-    match = { class = "^(dev\\.duxlabs\\.shell)$" },
+    name  = "noctalia-settings",
+    match = { class = "dev.noctalia.Noctalia" },
     float = true,
     size  = { 1080, 920 },
 })
@@ -57,15 +57,6 @@ hl.window_rule({
     name             = "steam-notifications",
     match            = { class = "^([Ss]team)$", title = "^(notificationtoasts.*)$" },
     no_initial_focus = true,
-})
-
--- Dux calendar floating rule
-hl.window_rule({
-    name   = "dux-calendar-floating",
-    match  = { class = "^(dev\\.duxlabs\\.calendar)$" },
-    float  = true,
-    center = true,
-    size   = { 1100, 820 },
 })
 
 -- Streaming & workspace window rules

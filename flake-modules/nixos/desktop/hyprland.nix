@@ -5,6 +5,17 @@
       withUWSM = true;
     };
 
+    # SDDM display manager with Wayland support and autologin
+    services.displayManager.sddm = {
+      enable = true;
+      wayland.enable = true;
+    };
+
+    services.displayManager.autoLogin = {
+      enable = true;
+      user = "nic";
+    };
+
     services.displayManager.defaultSession = "hyprland-uwsm";
 
     security.polkit.enable = true;

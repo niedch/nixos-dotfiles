@@ -1,7 +1,7 @@
 {config, lib, ...}: {
   flake.modules.nixos.desktop = {pkgs, ...}: {
     imports = with config.flake.modules.nixos; [
-      desktop-dux
+      desktop-noctalia
       desktop-hyprland
       desktop-fonts
       desktop-steam

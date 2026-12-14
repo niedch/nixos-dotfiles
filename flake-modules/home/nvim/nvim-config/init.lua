@@ -4,7 +4,7 @@ require("nic.lazy")
 
 vim.g.lazyvim_check_order = false
 -- Matugen generates the theme to Neovim's state dir (outside ~/.config/nvim,
--- which is a read-only Nix symlink tree). See flake-modules/home/dux/matugen.
+-- which is a read-only Nix symlink tree). See flake-modules/home/matugen.
 local matugen_path = vim.fn.stdpath("state") .. "/matugen.lua"
 
 -- Re-fire ColorScheme so after/plugin/transparency.lua re-strips backgrounds

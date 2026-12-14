@@ -2,7 +2,8 @@
   flake.modules.homeManager.home-desktop = {rootPath, ...}: {
     imports = with config.flake.modules.homeManager; [
       home-hyprland
-      home-dux
+      home-noctalia
+      home-matugen
       home-browser
       home-ghostty
       home-tmux

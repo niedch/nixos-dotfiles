@@ -1,5 +1,5 @@
 local mainMod     = "SUPER"
-local ipc         = "dms ipc call "
+local ipc         = "noctalia msg "
 local terminal    = "ghostty"
 local fileManager = "nautilus"
 local terminalClass = "com.mitchellh.ghostty"
@@ -15,7 +15,7 @@ local function copyPasteShortcut(key)
     end
 end
 
--- Unbind any existing binding for `combo` (e.g. DMS stock binds) before binding ours,
+-- Unbind any existing binding for `combo` before binding ours,
 -- so this config reliably replaces rather than stacks on top of it.
 local function bind(combo, dispatcher, opts)
     hl.unbind(combo)
@@ -27,37 +27,38 @@ bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileManager))
 bind(mainMod .. " + W",      hl.dsp.window.close())
 bind(mainMod .. " + L",         hl.dsp.window.float({ action = "toggle" }))
-bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(ipc .. "clipboard toggle"))
+bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 bind(mainMod .. " + C",         copyPasteShortcut("c"))
 bind(mainMod .. " + V",         copyPasteShortcut("v"))
 bind(mainMod .. " + F", function()
     hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 end)
 
--- DMS IPC
--- hl.bind(mainMod .. " + Space",        hl.dsp.exec_cmd(ipc .. "spotlight toggle"))
--- hl.bind(mainMod .. " + S",            hl.dsp.exec_cmd(ipc .. "control-center toggle"))
-bind(mainMod .. " + comma",        hl.dsp.exec_cmd(ipc .. "settings focusOrToggle"))
-bind("ALT + Tab",                  hl.dsp.exec_cmd(ipc .. "hypr toggleOverview"))
+-- Noctalia IPC
+bind(mainMod .. " + Space",        hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+bind(mainMod .. " + S",            hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+bind(mainMod .. " + comma",        hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+bind("ALT + Tab",                  hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
+bind("ALT + SHIFT + Tab",          hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
 
--- Screenshots (DMS built-in)
-bind("Print",                      hl.dsp.exec_cmd("dms screenshot full"))
-bind(mainMod .. " + SHIFT + S",    hl.dsp.exec_cmd("dms screenshot"))
+-- Screenshots (Noctalia built-in)
+bind("Print",                      hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+bind(mainMod .. " + SHIFT + S",    hl.dsp.exec_cmd(ipc .. "panel-toggle screenshot"))
 
 -- Lock screen & Session power menu
-bind(mainMod .. " + escape",        hl.dsp.exec_cmd(ipc .. "lock lock"))
-bind(mainMod .. " + SHIFT + L",     hl.dsp.exec_cmd(ipc .. "lock lock"))
-bind(mainMod .. " + SHIFT + Q",     hl.dsp.exec_cmd(ipc .. "powermenu toggle"))
+bind(mainMod .. " + escape",        hl.dsp.exec_cmd(ipc .. "session lock"))
+bind(mainMod .. " + SHIFT + L",     hl.dsp.exec_cmd(ipc .. "session lock"))
+bind(mainMod .. " + SHIFT + Q",     hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 
 -- AI Mirror kill switch
 bind(mainMod .. " + SHIFT + escape", hl.dsp.exec_cmd("ai-mirror control off"))
 
 -- Media & Brightness keys
-bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(ipc .. "audio increment 3"),     { locked = true, repeating = true })
-bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(ipc .. "audio decrement 3"),     { locked = true, repeating = true })
-bind("XF86AudioMute",         hl.dsp.exec_cmd(ipc .. "audio mute"),            { locked = true })
-bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(ipc .. 'brightness increment 5 ""'), { locked = true, repeating = true })
-bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. 'brightness decrement 5 ""'), { locked = true, repeating = true })
+bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(ipc .. "volume-up"),     { locked = true, repeating = true })
+bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(ipc .. "volume-down"),   { locked = true, repeating = true })
+bind("XF86AudioMute",         hl.dsp.exec_cmd(ipc .. "volume-mute"),   { locked = true, repeating = true })
+bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(ipc .. "brightness-up"), { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { locked = true, repeating = true })
 
 -- Focus navigation (arrows & hjkl)
 bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

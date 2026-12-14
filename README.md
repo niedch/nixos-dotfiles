@@ -6,8 +6,8 @@ Multi-host NixOS configuration organized with the [dendritic pattern](https://gi
 
 | Host          | Type                 | Hostname  | Bootloader   | Key features                                                                 |
 |---------------|----------------------|-----------|--------------|------------------------------------------------------------------------------|
-| `desktop`     | Physical             | `desktop` | Limine       | Hyprland + Dux/DMS shell, NVIDIA, Windows dual-boot, Steam, virt-manager     |
-| `laptop`      | Dell Precision 5530  | `laptop`  | Limine       | Hyprland + Dux/DMS, NVIDIA (legacy), TLP power tuning                        |
+| `desktop`     | Physical             | `desktop` | Limine       | Hyprland + Noctalia shell, NVIDIA, Windows dual-boot, Steam, virt-manager     |
+| `laptop`      | Dell Precision 5530  | `laptop`  | Limine       | Hyprland + Noctalia, NVIDIA (legacy), TLP power tuning                        |
 | `dobby`       | Server               | `dobby`   | systemd-boot | Immich, Nixflix, Samba, Gitea, Cockpit, gameserver, Glance dashboard, harmonia cache, GitHub runner |
 | `raspberry-pi`| Physical (aarch64)   | `rpi`     | extlinux     | Homebridge, minimal SSH                                                      |
 
@@ -41,7 +41,7 @@ flake-modules/                # auto-imported flake-parts tree — every file is
   home/                       #   home-manager features
     desktop.nix               #     `home-desktop` profile bundle
     server.nix                #     `home-server` profile bundle
-    git/ zsh/ nvim/ ...       #     per-feature modules (git, zsh, nvim, browser, dux, …)
+    git/ zsh/ nvim/ ...       #     per-feature modules (git, zsh, nvim, browser, noctalia, …)
   hosts/                      #   host composition: nixosConfigurations.<host> = { modules = [...] }
   outputs/                    #   deploy, checks, packages, devShells
 hosts/<host>/                 # host-local data (hardware-configuration.nix, power.nix)

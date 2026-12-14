@@ -29,7 +29,7 @@ A bundle is a feature whose only job is to import other features by name (and op
 {config, ...}: {
   flake.modules.nixos.desktop = {pkgs, ...}: {
     imports = with config.flake.modules.nixos; [
-      desktop-dux
+      desktop-noctalia
       desktop-hyprland
       # ...
     ];

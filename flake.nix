@@ -15,10 +15,7 @@
     comd           = { url = "github:niedch/comd";           inputs.nixpkgs.follows = "nixpkgs"; };
     nix-lazy-apps  = { url = "github:niedch/nix-lazy-apps";  inputs.nixpkgs.follows = "nixpkgs"; };
     deploy-rs      = { url = "github:serokell/deploy-rs";    inputs.nixpkgs.follows = "nixpkgs"; };
-    dms            = { url = "github:duxlabs-dev/dux-shell/stable"; inputs.nixpkgs.follows = "nixpkgs"; };
-    dms-plugin-registry = { url = "github:duxlabs-dev/dux-plugin-registry"; inputs.nixpkgs.follows = "nixpkgs"; };
-    dux-calendar   = { url = "github:duxlabs-dev/dux-calendar"; inputs.nixpkgs.follows = "nixpkgs"; };
-    dux-greeter    = { url = "github:duxlabs-dev/dux-greeter";  inputs.nixpkgs.follows = "nixpkgs"; };
+    noctalia       = { url = "github:noctalia-dev/noctalia";  inputs.nixpkgs.follows = "nixpkgs"; };
     spicetify-nix  = { url = "github:Gerg-L/spicetify-nix";    inputs.nixpkgs.follows = "nixpkgs"; };
     screepy = { url = "github:erencanucarr/screepy";  inputs.nixpkgs.follows = "nixpkgs"; };
   };
