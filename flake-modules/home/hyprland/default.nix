@@ -1,5 +1,7 @@
-{ ... }: {
+{ config, ... }: {
   flake.modules.homeManager.home-hyprland = { osConfig, pkgs, ... }: {
+    imports = [ config.flake.modules.homeManager.home-hyprland-hyprlax ];
+
     home.packages = with pkgs; [
       hyprland-preview-share-picker
     ];

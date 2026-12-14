@@ -1,10 +1,17 @@
 {
   "currentThemeName": "custom",
+  "screenPreferences": {
+    "wallpaper": []
+  },
   "customThemeFile": "/home/nic/.config/dms/koyagani-theme.json",
   "blurBorderEnabled": true,
   "useAutoLocation": true,
   "lockScreenWallpaperFillMode": "",
   "currentThemeCategory": "custom",
+  "radiusStrength": 40,
+  "radiusMode": "scale",
+  "fixedRadius": 8,
+  "blurBorderOpacity": 0.05,
   "matugenScheme": "scheme-neutral",
   "popupTransparency": 0.8,
   "dmsWindowsFloatingSeeded": [
