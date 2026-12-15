@@ -23,10 +23,50 @@
       settings = lib.importJSON ./settings.json;
 
       plugins = {
-        dockerManager.enable = true;
         librepods.enable = true;
 
-        dankCalendarAgenda =  {
+        hiddenBar = {
+          enable = true;
+          settings = {
+            autoExpand = true;
+            hoverDelay = 100;
+            autoCollapse = true;
+            collapseDelay = 2;
+            animateCollapse = true;
+            animDuration = 220;
+            widgetSelectionMode = "whitelist";
+            widgetWhitelist = [ "dankActions:variant_screenshot" ];
+          };
+        };
+
+        dankActions = {
+          enable = true;
+          settings = {
+            variants = [
+              {
+                id = "variant_1797350612832"; # keep this ID — it's already referenced in settings.json
+                name = "Power Profile";
+                icon = "power_settings_new";
+                displayCommand = "powerprofilesctl get";
+                clickCommand = "powerprofilesctl set $(powerprofilesctl list | grep -v \"$(powerprofilesctl get)\" | head -1)";
+                updateInterval = 30;
+                showIcon = true;
+                showText = true;
+              }
+              {
+                id = "variant_screenshot"; # keep this ID — it's already referenced in settings.json
+                name = "Screepy";
+                icon = "screenshot_frame";
+                displayText = "Screenshot";
+                clickCommand = "screepy open";
+                showIcon = true;
+                showText = true;
+              }
+            ];
+          };
+        };
+
+        dankCalendarAgenda = {
           enable = true;
           settings = {
             dynamicWidth = true;
@@ -47,15 +87,27 @@
             connectionsJson = builtins.toJSON [
               {
                 id = "morning";
-                from = { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
-                to = { id = "1290401"; name = "Wien Hbf (U)"; };
+                from = {
+                  id = "1131505";
+                  name = "Blindenmarkt b.Amstetten";
+                };
+                to = {
+                  id = "1290401";
+                  name = "Wien Hbf (U)";
+                };
                 start = "06:00";
                 end = "09:00";
               }
               {
                 id = "afternoon";
-                from = { id = "1290401"; name = "Wien Hbf (U)"; };
-                to = { id = "1131505"; name = "Blindenmarkt b.Amstetten"; };
+                from = {
+                  id = "1290401";
+                  name = "Wien Hbf (U)";
+                };
+                to = {
+                  id = "1131505";
+                  name = "Blindenmarkt b.Amstetten";
+                };
                 start = "15:00";
                 end = "18:00";
               }

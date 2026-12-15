@@ -14,6 +14,52 @@
   "interfaceStyle": "classic",
   "blurEnabled": true,
   "blurBorderSeeded": true,
+  "centeringMode": "geometric",
+  "avatarRing": "none",
+  "dashCards": [
+    {
+      "col": 0,
+      "h": 2,
+      "id": "clock",
+      "row": 0,
+      "w": 1
+    },
+    {
+      "col": 1,
+      "h": 1,
+      "id": "weather",
+      "row": 0,
+      "w": 2
+    },
+    {
+      "col": 1,
+      "h": 4,
+      "id": "calendar",
+      "row": 1,
+      "w": 4
+    },
+    {
+      "col": 5,
+      "h": 4,
+      "id": "media",
+      "row": 1,
+      "w": 1
+    },
+    {
+      "col": 3,
+      "h": 1,
+      "id": "user",
+      "row": 0,
+      "w": 3
+    },
+    {
+      "col": 0,
+      "h": 3,
+      "id": "sysmon",
+      "row": 2,
+      "w": 1
+    }
+  ],
   "dashOptions": {
     "wallpaper": {
       "layout": "carousel"
@@ -77,12 +123,28 @@
       "borderOpacity": 1,
       "borderThickness": 1,
       "bottomGap": 0,
+      "centerOverflowMode": "bar",
+      "centerOverflowPosition": 1,
       "centerWidgets": [
-        "clock",
-        "weather",
         {
-          "id": "dankCalendarAgenda",
+          "enabled": true,
+          "id": "clock"
+        },
+        {
+          "enabled": true,
+          "id": "weather"
+        },
+        {
+          "enabled": true,
+          "id": "dankCalendarAgenda"
+        },
+        {
+          "id": "hiddenBar",
           "enabled": true
+        },
+        {
+          "enabled": true,
+          "id": "dankActions:variant_screenshot"
         }
       ],
       "clickActionFollowMouse": false,
@@ -134,8 +196,8 @@
       "rightClickAction": "none",
       "rightWidgets": [
         {
-          "id": "oebbTimetable",
-          "enabled": true
+          "enabled": true,
+          "id": "oebbTimetable"
         },
         {
           "enabled": true,
