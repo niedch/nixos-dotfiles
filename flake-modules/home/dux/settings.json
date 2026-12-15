@@ -128,6 +128,14 @@
       "centerWidgets": [
         {
           "enabled": true,
+          "id": "hiddenBar"
+        },
+        {
+          "enabled": true,
+          "id": "dankActions:variant_screenshot"
+        },
+        {
+          "enabled": true,
           "id": "clock"
         },
         {
@@ -137,14 +145,6 @@
         {
           "enabled": true,
           "id": "dankCalendarAgenda"
-        },
-        {
-          "id": "hiddenBar",
-          "enabled": true
-        },
-        {
-          "enabled": true,
-          "id": "dankActions:variant_screenshot"
         }
       ],
       "clickActionFollowMouse": false,
@@ -198,10 +198,6 @@
         {
           "enabled": true,
           "id": "oebbTimetable"
-        },
-        {
-          "enabled": true,
-          "id": "dockerManager"
         },
         "systemTray",
         "clipboard",
