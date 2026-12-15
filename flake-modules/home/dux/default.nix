@@ -44,17 +44,7 @@
           settings = {
             variants = [
               {
-                id = "variant_1797350612832"; # keep this ID — it's already referenced in settings.json
-                name = "Power Profile";
-                icon = "power_settings_new";
-                displayCommand = "powerprofilesctl get";
-                clickCommand = "powerprofilesctl set $(powerprofilesctl list | grep -v \"$(powerprofilesctl get)\" | head -1)";
-                updateInterval = 30;
-                showIcon = true;
-                showText = true;
-              }
-              {
-                id = "variant_screenshot"; # keep this ID — it's already referenced in settings.json
+                id = "variant_screenshot";
                 name = "Screepy";
                 icon = "screenshot_frame";
                 displayText = "Screenshot";

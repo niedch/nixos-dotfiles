@@ -205,11 +205,23 @@
           "enabled": true,
           "id": "librepods"
         },
-        "cpuUsage",
-        "memUsage",
         "notificationButton",
-        "battery",
-        "controlCenterButton"
+        {
+          "id": "cpuUsage",
+          "enabled": true,
+          "minimumWidth": false,
+          "overflowMode": "always"
+        },
+        {
+          "id": "memUsage",
+          "enabled": true,
+          "overflowMode": "always",
+          "showSwap": true,
+          "minimumWidth": true,
+          "showInGb": true
+        },
+        "controlCenterButton",
+        "battery"
       ],
       "screenPreferences": [
         "all"
