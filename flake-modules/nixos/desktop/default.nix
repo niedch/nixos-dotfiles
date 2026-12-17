@@ -1,5 +1,5 @@
-{config, lib, ...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: {
+{ config, lib, ... }: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
     imports = with config.flake.modules.nixos; [
       desktop-dux
       desktop-hyprland
@@ -26,9 +26,21 @@
     # UPower daemon for monitoring power and battery level.
     services.upower.enable = true;
 
+    # GNOME Keyring provides the freedesktop Secret Service that spotifast
+    # (and other apps) use to remember sign-in credentials.
+    services.gnome.gnome-keyring.enable = true;
+
+    # Start and unlock the keyring at login through greetd (dux-greeter).
+    security.pam.services.greetd.enableGnomeKeyring = true;
+
+    # Allow mDNS (UDP 5353) so Spotify Connect / Soloist devices are
+    # discoverable on the local network. Without this the firewall drops
+    # incoming multicast, which hides Soloist from the Spotify app.
+    networking.firewall.allowedUDPPorts = [ 5353 ];
+
     services.fwupd = {
       enable = true;
-      extraRemotes = [];
+      extraRemotes = [ ];
     };
 
     # fwupd-refresh.service periodically checks for firmware updates from LVFS.

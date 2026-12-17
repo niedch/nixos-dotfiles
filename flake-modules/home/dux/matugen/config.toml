@@ -42,3 +42,7 @@ post_hook = 'screepy reload 2>/dev/null || true'
 input_path = '/home/nic/.config/matugen/templates/graphite.css'
 output_path = '~/.config/millennium/quick.css'
 
+[templates.spotifast]
+input_path = '/home/nic/.config/matugen/templates/spotifast.json'
+output_path = '/home/nic/.config/spotifast/themes/matugen.json'
+
