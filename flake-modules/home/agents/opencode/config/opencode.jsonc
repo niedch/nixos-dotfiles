@@ -31,11 +31,11 @@
   "agents": {
     "build": {
       "mode": "primary",
-      "model": "opencode-go/deepseek-v4-pro"
+      "model": "google/gemini-4-neon"
     },
     "orchestrator": {
       "mode": "primary",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "google/gemini-4-neon",
       "system": "{file:./prompts/orchestrator.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -47,14 +47,14 @@
     },
     "plan": {
       "mode": "primary",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "google/gemini-4-neon",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" }
       ]
     },
     "explore": {
       "description": "Fast agent specialized for exploring codebases and answering search questions",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "mode": "subagent",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -63,12 +63,12 @@
       ]
     },
     "general": {
-      "model": "opencode-go/deepseek-v4.1-flash"
+      "model": "google/gemini-3.8-flash"
     },
     "researcher": {
       "description": "Explores code structure and answers architecture questions (read-only)",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "system": "{file:./prompts/researcher.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -79,7 +79,7 @@
     "builder": {
       "description": "Implements code changes based on research findings",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "allow" },
@@ -89,7 +89,7 @@
     "willhaben-agent": {
       "description": "Searches willhaben.at for best deals based on user criteria",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "system": "{file:./prompts/willhaben-agent.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -100,7 +100,7 @@
     "ams-agent": {
       "description": "Searches Austrian AMS (jobs.ams.at) for job openings based on user criteria",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "system": "{file:./prompts/ams-agent.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -111,7 +111,7 @@
     "kununu-agent": {
       "description": "Researches Austrian companies, employee reviews, salaries, and workplace culture on kununu.com/at",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "system": "{file:./prompts/kununu-agent.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -122,7 +122,7 @@
     "pr-summarizer": {
       "description": "Summarizes GitHub pull request comments using gh CLI and deepseek-v4-flash",
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "google/gemini-3.8-flash",
       "system": "{file:./prompts/pr-summarizer.md}",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },

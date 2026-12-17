@@ -76,4 +76,5 @@ vim.keymap.set("n", "<leader>dl", "<cmd>lua require'dap'.run_last()<cr>")
 vim.keymap.set("n", '<leader>di', function() require "dap.ui.widgets".hover() end)
 vim.keymap.set("n", '<leader>d?', function() local widgets = require "dap.ui.widgets"; widgets.centered_float(widgets.scopes) end)
 
-vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("x", "<leader>s", [["zy:%s/<C-r><C-o>z/<C-r><C-o>z/gI<Left><Left><Left>]])
+
