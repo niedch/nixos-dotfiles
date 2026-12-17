@@ -12,7 +12,6 @@
           "raspberry-pi"
           "raspberry-pi2"
           "dobby"
-          "desktop"
         ];
         description = "List of node names from deploy.nix to deploy.";
       };
@@ -66,9 +65,6 @@
               Environment = [
                 "HOME=/home/nic"
                 ''NIX_CONFIG="accept-flake-config = true"''
-              ];
-              ExecStartPre = [
-                (pkgs.writeShellScript "notify-deploy-${node}-start" "/run/current-system/sw/bin/post-homepage-message-board 'Deploying ${node} started' info")
               ];
               ExecStart = "${deployPkg}/bin/deploy ${cfg.flake}#${node} -- --accept-flake-config";
               ExecStartPost = [

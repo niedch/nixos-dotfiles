@@ -18,6 +18,13 @@
       config.flake.modules.nixos.server-deploy-nodes
       config.flake.modules.nixos.server-cockpit
       ../../hosts/dobby
+      ({...}: {
+        services.deploy-nodes = {
+          enable = true;
+          nodes = ["raspberry-pi" "raspberry-pi2" "dobby"];
+          schedule = "04:00";
+        };
+      })
     ];
     home = config.flake.modules.homeManager.home-server;
   };

@@ -2,8 +2,6 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
-  config,
-  lib,
   pkgs,
   ...
 }: {
@@ -51,12 +49,6 @@
   # Force VA-API to prefer the modern Intel Media Driver (iHD)
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
-  };
-
-  services.deploy-nodes = {
-    enable = true;
-    nodes = ["raspberry-pi" "raspberry-pi2" "dobby" "desktop" "laptop"];
-    schedule = "04:00";
   };
 
   nix.settings.require-sigs = false;
