@@ -177,13 +177,6 @@
       sha256 = "sha256-7zU488xJDlPF4+oAbob9T/WvGsblnA3YTzHnwEdeQw8=";
     }
     {
-      name = "Jellyfin";
-      description = "Self-hosted media streaming system";
-      url = "http://dobby:8096";
-      sha256 = "sha256-mcQOOy0c+UATbD6CpUHwIQWwi8erApUpYzNgiQf4zQI=";
-      faviconDomain = "www.jellyfin.org";
-    }
-    {
       name = "Sonarr";
       description = "Automated TV series collection manager and PVR";
       url = "http://dobby:8989";
