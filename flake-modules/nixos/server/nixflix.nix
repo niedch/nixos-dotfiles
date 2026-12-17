@@ -100,6 +100,10 @@
         };
         serverConfig = {
           LegalNotice.Accepted = true;
+          BitTorrent.Session = {
+            GlobalMaxRatio = 0;
+            MaxRatioAction = 0; # 0 = Pause/Stop torrent, 1 = Remove torrent, 3 = Remove torrent & files
+          };
           Preferences = {
             WebUI = {
               Username = "admin";
