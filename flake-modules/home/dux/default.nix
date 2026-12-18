@@ -18,8 +18,12 @@
 
     programs.dank-material-shell = {
       enable = true;
-      managePluginSettings = true;
+      systemd = {
+        enable = true;
+        restartIfChanged = true;
+      };
 
+      managePluginSettings = true;
       settings = lib.importJSON ./settings.json;
 
       plugins = {
