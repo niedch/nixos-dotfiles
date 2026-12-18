@@ -29,7 +29,6 @@
           apiKey = {
             _secret = config.sops.secrets."sonarr/api_key".path;
           };
-          hostConfig.bindAddress = "0.0.0.0";
           hostConfig.password = {
             _secret = config.sops.secrets."sonarr/password".path;
           };
@@ -43,7 +42,6 @@
           apiKey = {
             _secret = config.sops.secrets."radarr/api_key".path;
           };
-          hostConfig.bindAddress = "0.0.0.0";
           hostConfig.password = {
             _secret = config.sops.secrets."radarr/password".path;
           };
@@ -57,7 +55,6 @@
           apiKey = {
             _secret = config.sops.secrets."prowlarr/api_key".path;
           };
-          hostConfig.bindAddress = "0.0.0.0";
           hostConfig.password = {
             _secret = config.sops.secrets."prowlarr/password".path;
           };
@@ -122,7 +119,6 @@
         enable = true;
         openFirewall = true;
         apiKey._secret = config.sops.secrets."jellyfin/api_key".path;
-        network.localNetworkAddresses = [ "0.0.0.0" ];
         encoding = {
           hardwareAccelerationType = "vaapi";
           vaapiDevice = "/dev/dri/renderD128";
