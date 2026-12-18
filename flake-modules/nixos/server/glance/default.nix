@@ -81,6 +81,7 @@ in {
                             mountpoints = {
                               "/".hide = false;
                               "/mnt/hdd".hide = false;
+                              "/mnt/hdd2".hide = false;
                             };
                           }
                         ];

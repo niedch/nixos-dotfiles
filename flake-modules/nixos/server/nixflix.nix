@@ -16,9 +16,9 @@
 
     nixflix = {
       enable = true;
-      mediaDir = "/mnt/hdd/media";
-      stateDir = "/mnt/hdd/nixflix/.state";
-      downloadsDir = "/mnt/hdd/downloads";
+      mediaDir = "/mnt/hdd2/media";
+      stateDir = "/mnt/hdd2/nixflix/.state";
+      downloadsDir = "/mnt/hdd2/downloads";
 
       postgres.enable = false;
 
