@@ -91,6 +91,11 @@
         apiKey._secret = config.sops.secrets."seerr/api_key".path;
       };
 
+      downloadarr.qbittorrent = {
+        removeCompletedDownloads = true;
+        removeFailedDownloads = true;
+      };
+
       torrentClients.qbittorrent = {
         enable = true;
         openFirewall = true;
@@ -102,7 +107,7 @@
           LegalNotice.Accepted = true;
           BitTorrent.Session = {
             GlobalMaxRatio = 0;
-            MaxRatioAction = 0; # 0 = Pause/Stop torrent, 1 = Remove torrent, 3 = Remove torrent & files
+            ShareLimitAction = "Stop";
           };
           Preferences = {
             WebUI = {
