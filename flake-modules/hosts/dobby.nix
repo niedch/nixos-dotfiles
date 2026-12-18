@@ -17,6 +17,7 @@
       config.flake.modules.nixos.server-gittea
       config.flake.modules.nixos.server-deploy-nodes
       config.flake.modules.nixos.server-cockpit
+      config.flake.modules.nixos.server-paperless
       ../../hosts/dobby
       ({...}: {
         services.deploy-nodes = {
