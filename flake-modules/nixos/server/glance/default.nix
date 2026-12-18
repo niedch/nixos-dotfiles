@@ -91,6 +91,10 @@ in {
                         host = "rpi";
                       })
                       (mkGlancesWidget {
+                        name = "Raspberry Pi 2";
+                        host = "rpi2";
+                      })
+                      (mkGlancesWidget {
                         name = "Desktop";
                         host = "desktop";
                       })
@@ -121,6 +125,11 @@ in {
                   (mkGlancesWidget {
                     name = "Raspberry Pi";
                     host = "rpi";
+                    detailed = true;
+                  })
+                  (mkGlancesWidget {
+                    name = "Raspberry Pi 2";
+                    host = "rpi2";
                     detailed = true;
                   })
                 ];

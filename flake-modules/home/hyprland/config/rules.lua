@@ -1,3 +1,9 @@
+hl.config({
+	misc = {
+		focus_on_activate = true,
+	},
+})
+
 -- DMS layer rules
 hl.layer_rule({
 	name = "dms-no-anim",
@@ -104,3 +110,4 @@ hl.window_rule({
 	border_size = 0,
 	rounding = 0,
 })
+

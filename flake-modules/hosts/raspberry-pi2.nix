@@ -7,6 +7,7 @@
       config.flake.modules.nixos.common-cache-config
       config.flake.modules.nixos.common-nix-gc
       config.flake.modules.nixos.common-unfree
+      config.flake.modules.nixos.common-glances
       config.flake.modules.nixos.common-message-board-client
       config.flake.modules.nixos.server-openssh
       config.flake.modules.nixos.server-homebridge
