@@ -95,7 +95,7 @@
             timerConfig = {
               OnCalendar = cfg.schedule;
               Persistent = true;
-              RandomizedDelaySec = "15m";
+              RandomizedDelaySec = "30m";
             };
           };
         })
