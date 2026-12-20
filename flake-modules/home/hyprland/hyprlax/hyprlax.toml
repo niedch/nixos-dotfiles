@@ -1,0 +1,20 @@
+[global]
+fps = 144
+duration = 0.5
+easing = "expo"
+
+[global.parallax]
+input = "workspace"
+shift_percent = 5
+
+
+[[global.layers]]
+path = "/home/nic/Projects/nixos-dotfiles/output/background_background.png"
+fit = "cover"
+shift_multiplier = 0.1
+
+[[global.layers]]
+path = "/home/nic/Projects/nixos-dotfiles/output/background_foreground.png"
+fit = "cover"
+shift_multiplier = 0.3
+
