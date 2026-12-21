@@ -1,17 +1,87 @@
 {
   "currentThemeName": "custom",
-  "screenPreferences": {
-    "wallpaper": []
-  },
   "customThemeFile": "/home/nic/.config/dms/koyagani-theme.json",
+  "motionDuration": 0,
   "blurBorderEnabled": true,
   "useAutoLocation": true,
   "lockScreenWallpaperFillMode": "",
+  "dockConfigs": [
+    {
+      "id": "dock",
+      "name": "Dock",
+      "enabled": false,
+      "screenPreferences": [
+        "all"
+      ],
+      "showOnLastDisplay": true,
+      "position": 1,
+      "mode": "compact",
+      "middleClickAction": "close",
+      "taskbarAlign": "center",
+      "widgetExpansion": "popout",
+      "iconSize": 42,
+      "spacing": 8,
+      "itemSpacing": 8,
+      "margin": 8,
+      "notch": false,
+      "bottomGap": 0,
+      "transparency": 1,
+      "followInterfaceStyle": true,
+      "autoHide": false,
+      "smartAutoHide": false,
+      "useOverlayLayer": false,
+      "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
+      "showOnFullscreen": false,
+      "openOnOverview": false,
+      "groupByApp": false,
+      "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
+      "restoreSpecialWorkspaceOnClick": false,
+      "isolateDisplays": false,
+      "indicatorStyle": "circle",
+      "borderEnabled": false,
+      "borderColor": "surfaceText",
+      "borderOpacity": 1,
+      "borderThickness": 1,
+      "launcherEnabled": true,
+      "launcherLogoMode": "os",
+      "launcherLogoCustomPath": "",
+      "launcherLogoColorOverride": "",
+      "launcherLogoSizeOffset": 0,
+      "launcherLogoBrightness": 0.5,
+      "launcherLogoContrast": 1,
+      "maxVisibleApps": 0,
+      "maxVisibleRunningApps": 0,
+      "showOverflowBadge": true,
+      "showTrash": false,
+      "trashFileManager": "default",
+      "trashCustomCommand": "",
+      "magnification": false,
+      "magnificationScale": 130,
+      "magnificationProfile": "parabolic",
+      "magnificationExpand": false,
+      "order": [],
+      "widgets": [
+        {
+          "id": "dock_launcher",
+          "widgetId": "dockLauncher",
+          "enabled": true
+        },
+        {
+          "id": "dock_apps",
+          "widgetId": "appsDock",
+          "enabled": true
+        },
+        {
+          "id": "dock_trash",
+          "widgetId": "dockTrash",
+          "enabled": true
+        }
+      ]
+    }
+  ],
   "currentThemeCategory": "custom",
-  "radiusStrength": 40,
-  "radiusMode": "scale",
-  "fixedRadius": 8,
-  "blurBorderOpacity": 0.05,
   "matugenScheme": "scheme-neutral",
   "popupTransparency": 0.8,
   "dmsWindowsFloatingSeeded": [
@@ -64,7 +134,31 @@
       "h": 3,
       "id": "sysmon",
       "row": 2,
-      "w": 1
+      "w": 1,
+      "instanceId": "sysmon-5",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     }
   ],
   "dashOptions": {
@@ -124,7 +218,7 @@
       "barLengthMode": "full",
       "barLengthPadding": 0,
       "barLengthPercent": 80,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "borderColor": "surfaceText",
       "borderEnabled": false,
       "borderOpacity": 1,
@@ -206,6 +300,42 @@
           "enabled": true,
           "id": "oebbTimetable"
         },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "overflowMode": "section",
+          "popout": "compact",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ],
+              "graph": false,
+              "on": true
+            },
+            {
+              "device": "memory",
+              "vals": [
+                "used",
+                "swap"
+              ],
+              "graph": false,
+              "on": true,
+              "percent": false
+            },
+            {
+              "device": "net:wlp59s0",
+              "vals": [
+                "down"
+              ],
+              "graph": false,
+              "on": true,
+              "compact": true
+            }
+          ],
+          "separator": "dot"
+        },
         "systemTray",
         "clipboard",
         {
@@ -213,20 +343,6 @@
           "id": "librepods"
         },
         "notificationButton",
-        {
-          "id": "cpuUsage",
-          "enabled": true,
-          "minimumWidth": false,
-          "overflowMode": "always"
-        },
-        {
-          "id": "memUsage",
-          "enabled": true,
-          "overflowMode": "always",
-          "showSwap": true,
-          "minimumWidth": true,
-          "showInGb": true
-        },
         "controlCenterButton",
         "battery"
       ],
@@ -258,8 +374,10 @@
       "widgetOutlineThickness": 1,
       "widgetPadding": 2,
       "widgetStyle": "pills",
-      "widgetTransparency": 1
+      "widgetTransparency": 1,
+      "island": false,
+      "dot": false
     }
   ],
-  "configVersion": 42
+  "configVersion": 52
 }
