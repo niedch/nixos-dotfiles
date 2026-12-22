@@ -4,6 +4,7 @@
   "motionDuration": 0,
   "blurBorderEnabled": true,
   "useAutoLocation": true,
+  "fontFamily": "JetBrainsMono Nerd Font Mono",
   "lockScreenWallpaperFillMode": "",
   "dockConfigs": [
     {
@@ -64,19 +65,19 @@
       "order": [],
       "widgets": [
         {
+          "enabled": true,
           "id": "dock_launcher",
-          "widgetId": "dockLauncher",
-          "enabled": true
+          "widgetId": "dockLauncher"
         },
         {
+          "enabled": true,
           "id": "dock_apps",
-          "widgetId": "appsDock",
-          "enabled": true
+          "widgetId": "appsDock"
         },
         {
+          "enabled": true,
           "id": "dock_trash",
-          "widgetId": "dockTrash",
-          "enabled": true
+          "widgetId": "dockTrash"
         }
       ]
     }
@@ -131,34 +132,34 @@
     },
     {
       "col": 0,
-      "h": 3,
-      "id": "sysmon",
-      "row": 2,
-      "w": 1,
-      "instanceId": "sysmon-5",
       "config": {
         "layout": "bars",
-        "style": "icon",
         "metrics": [
           {
             "device": "cpu",
+            "graph": false,
+            "on": true,
             "vals": [
               "usage",
               "temp"
-            ],
-            "graph": false,
-            "on": true
+            ]
           },
           {
             "device": "memory",
+            "graph": false,
+            "on": true,
             "vals": [
               "used"
-            ],
-            "graph": false,
-            "on": true
+            ]
           }
-        ]
-      }
+        ],
+        "style": "icon"
+      },
+      "h": 3,
+      "id": "sysmon",
+      "instanceId": "sysmon-5",
+      "row": 2,
+      "w": 1
     }
   ],
   "dashOptions": {
@@ -250,6 +251,7 @@
       ],
       "clickActionFollowMouse": false,
       "clickThrough": false,
+      "dot": false,
       "enabled": true,
       "followInterfaceStyle": false,
       "fontScale": 1,
@@ -262,6 +264,7 @@
       "iconScale": 1,
       "id": "default",
       "innerPadding": -5,
+      "island": false,
       "leftWidgets": [
         "launcherButton",
         {
@@ -303,37 +306,37 @@
         {
           "enabled": true,
           "id": "sysmon",
-          "overflowMode": "section",
-          "popout": "compact",
           "metrics": [
             {
               "device": "cpu",
+              "graph": false,
+              "on": true,
               "vals": [
                 "usage"
-              ],
-              "graph": false,
-              "on": true
+              ]
             },
             {
               "device": "memory",
+              "graph": false,
+              "on": true,
+              "percent": false,
               "vals": [
                 "used",
                 "swap"
-              ],
-              "graph": false,
-              "on": true,
-              "percent": false
+              ]
             },
             {
+              "compact": true,
               "device": "net:wlp59s0",
-              "vals": [
-                "down"
-              ],
               "graph": false,
               "on": true,
-              "compact": true
+              "vals": [
+                "down"
+              ]
             }
           ],
+          "overflowMode": "section",
+          "popout": "compact",
           "separator": "dot"
         },
         "systemTray",
@@ -374,9 +377,7 @@
       "widgetOutlineThickness": 1,
       "widgetPadding": 2,
       "widgetStyle": "pills",
-      "widgetTransparency": 1,
-      "island": false,
-      "dot": false
+      "widgetTransparency": 1
     }
   ],
   "configVersion": 52
