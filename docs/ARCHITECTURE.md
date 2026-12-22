@@ -102,7 +102,6 @@ A host module builds a `nixosConfigurations` entry via the `mkNixosSystem` helpe
 
 - `nixosConfigurations.{desktop,laptop,dobby,raspberry-pi}` — the four hosts.
 - `deploy` — deploy-rs nodes (see `flake-modules/outputs/deploy.nix`).
-- `packages.x86_64-linux.{mux-session,opencode}` — convenience wrappers.
 - `devShells.x86_64-linux.default` — the dev shell used by `.envrc`.
 - `checks.x86_64-linux.*` — evaluation checks, derived automatically from `nixosConfigurations`.
 

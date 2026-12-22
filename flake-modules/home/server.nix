@@ -14,6 +14,8 @@
     home.stateVersion = "25.11";
 
     home.nvim.lsp.enable = false;
+    home.git.auth.enable = false;
+    home.zsh.secrets.enable = false;
 
     programs.zsh.initContent = ''
           PROMPT='%F{green}%n@%m%f %F{blue}%~%f

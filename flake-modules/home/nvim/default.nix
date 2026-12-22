@@ -17,10 +17,11 @@
         [
           nvim-wrapped
           ripgrep
-          gcc
+          stdenv.cc
           tree-sitter
           jq
           curl
+          wget
         ]
         ++ lib.optionals cfg.lsp.enable [
           nodejs
@@ -34,6 +35,12 @@
 
       home.file.".config/nvim-lsp-enabled" = lib.mkIf cfg.lsp.enable {
         text = "";
+      };
+
+      home.matugen_template.neovim = {
+        input_path = "~/.config/matugen/templates/neovim.lua";
+        output_path = "~/.local/state/nvim/matugen.lua";
+        post_hook = "pkill -SIGUSR1 nvim 2>/dev/null || true";
       };
     };
   };

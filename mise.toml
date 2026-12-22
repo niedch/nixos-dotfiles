@@ -20,6 +20,16 @@ description = "Switch to a NixOS configuration with sudo (e.g. laptop, desktop, 
 usage = '''arg "<host>" help="Host configuration name"'''
 run = "nh os switch . -H ${usage_host?} -- --accept-flake-config --fallback"
 
+[tasks.darwin-build]
+description = "Build a nix-darwin configuration (e.g. macbook)"
+usage = '''arg "[host]" default="macbook" help="Darwin host configuration name"'''
+run = "nh darwin build . -H ${usage_host}"
+
+[tasks.darwin-switch]
+description = "Switch to a nix-darwin configuration (e.g. macbook)"
+usage = '''arg "[host]" default="macbook" help="Darwin host configuration name"'''
+run = "nh darwin switch . -H ${usage_host}"
+
 [tasks.remote-switch]
 description = "Remote switch to a NixOS configuration via SSH (e.g. raspberry-pi)"
 usage = '''

@@ -15,4 +15,8 @@ if [[ -z $selected ]]; then
     exit 0
 fi
 
-xdg-open $url
+if command -v xdg-open >/dev/null 2>&1; then
+  xdg-open "$url"
+elif command -v open >/dev/null 2>&1; then
+  open "$url"
+fi

@@ -145,15 +145,20 @@ return {
       -- require('dapui').close()
     end
 
+    local home = os.getenv("HOME") or vim.fn.expand("~")
+    local mise_node = home .. "/.local/share/mise/installs/node/latest/bin/node"
+    local node_cmd = (vim.fn.executable(mise_node) == 1) and mise_node or "node"
+    local js_debug_adapter = home .. "/.local/share/nvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
+
     dap.adapters["pwa-node"] = {
       type = "server",
       host = "localhost",
       port = "${port}",
       executable = {
-        command = "/home/nic/.local/share/mise/installs/node/latest/bin/node",
+        command = node_cmd,
         -- 💀 Make sure to update this path to point to your installation
         args = {
-          "/home/nic/.local/share/nvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
+          js_debug_adapter,
           "${port}",
         },
       },
@@ -194,9 +199,9 @@ return {
       host = "localhost",
       port = "${port}",
       executable = {
-        command = "/home/nic/.local/share/mise/installs/node/latest/bin/node",
+        command = node_cmd,
         args = {
-          "/home/nic/.local/share/nvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
+          js_debug_adapter,
           "${port}",
         },
       },

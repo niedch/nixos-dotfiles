@@ -27,5 +27,10 @@
           '';
         })
       ];
+
+      home.matugen_template.spotifast = {
+        input_path = "~/.config/matugen/templates/spotifast.json";
+        output_path = "~/.config/spotifast/themes/matugen.json";
+      };
     };
 }

@@ -17,6 +17,8 @@
       home-steam-theme
     ];
 
+    home.matugen.enable = true;
+
     programs.home-manager.enable = true;
 
     home.username = "nic";

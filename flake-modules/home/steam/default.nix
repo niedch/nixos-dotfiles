@@ -9,5 +9,10 @@
       url = "https://github.com/sluhtie/graphite-steam.git";
       rev = "7708fd57d44dcbd4dfb816abe7b92bb51b3ecf92";
     };
+
+    home.matugen_template.graphite = {
+      input_path = "~/.config/matugen/templates/graphite.css";
+      output_path = "~/.config/millennium/quick.css";
+    };
   };
 }
