@@ -303,42 +303,6 @@
           "enabled": true,
           "id": "oebbTimetable"
         },
-        {
-          "enabled": true,
-          "id": "sysmon",
-          "metrics": [
-            {
-              "device": "cpu",
-              "graph": false,
-              "on": true,
-              "vals": [
-                "usage"
-              ]
-            },
-            {
-              "device": "memory",
-              "graph": false,
-              "on": true,
-              "percent": false,
-              "vals": [
-                "used",
-                "swap"
-              ]
-            },
-            {
-              "compact": true,
-              "device": "net:wlp59s0",
-              "graph": false,
-              "on": true,
-              "vals": [
-                "down"
-              ]
-            }
-          ],
-          "overflowMode": "section",
-          "popout": "compact",
-          "separator": "dot"
-        },
         "systemTray",
         "clipboard",
         {
