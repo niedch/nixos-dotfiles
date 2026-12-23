@@ -1,5 +1,9 @@
-{ config, lib, ... }: {
-  flake.modules.nixos.desktop = { pkgs, ... }: {
+{
+  config,
+  lib,
+  ...
+}: {
+  flake.modules.nixos.desktop = {pkgs, ...}: {
     imports = with config.flake.modules.nixos; [
       desktop-dux
       desktop-hyprland
@@ -16,6 +20,13 @@
     # dconf D-Bus service is required for gsettings changes to propagate through
     # xdg-desktop-portal to apps like Chromium (prefers-color-scheme).
     programs.dconf.enable = true;
+
+    # Install Proton Pass extension system-wide for Google Chrome / Chromium via managed policies
+    # (/etc/opt/chrome/policies/managed/ and /etc/chromium/policies/managed/)
+    programs.chromium = {
+      enable = true;
+      extensions = ["ghmbeldphafepmbegfdlkpapadhbakde"];
+    };
 
     # udisks2 provides the daemon that udiskie talks to for mounting removable media.
     services.udisks2.enable = true;
@@ -36,11 +47,11 @@
     # Allow mDNS (UDP 5353) so Spotify Connect / Soloist devices are
     # discoverable on the local network. Without this the firewall drops
     # incoming multicast, which hides Soloist from the Spotify app.
-    networking.firewall.allowedUDPPorts = [ 5353 ];
+    networking.firewall.allowedUDPPorts = [5353];
 
     services.fwupd = {
       enable = true;
-      extraRemotes = [ ];
+      extraRemotes = [];
     };
 
     # fwupd-refresh.service periodically checks for firmware updates from LVFS.
