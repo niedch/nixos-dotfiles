@@ -12,13 +12,13 @@
     bindMountStart = pkgs.writeShellScript "immich-bind-mount-start" ''
       set -euo pipefail
       SRC_PREFIX="/var/lib/immich"
-      DST_PREFIX="/mnt/hdd/immich"
+      DST_PREFIX="/mnt/raid/immich"
 
       for DIR in thumbs encoded-video profile; do
         SRC="$SRC_PREFIX/$DIR"
         DST="$DST_PREFIX/$DIR"
 
-        # Ensure target mount point exists on HDD
+        # Ensure target mount point exists on RAID
         mkdir -p "$DST"
 
         # Check if already mounted
@@ -29,7 +29,7 @@
 
         # If DST has content, migrate it to SRC (one-time migration)
         if [ -d "$DST" ] && [ "$(ls -A "$DST" 2>/dev/null)" ]; then
-          echo "Migrating existing $DIR data from HDD to SSD..."
+          echo "Migrating existing $DIR data from RAID to SSD..."
           # Migrate regular items
           for item in "$DST"/*; do
             [ -e "$item" ] || continue
@@ -55,7 +55,7 @@
           done
         fi
 
-        # Bind mount SSD over HDD
+        # Bind mount SSD over RAID
         echo "Bind-mounting $SRC -> $DST"
         mount --bind "$SRC" "$DST"
       done
@@ -64,7 +64,7 @@
     bindMountStop = pkgs.writeShellScript "immich-bind-mount-stop" ''
       set -euo pipefail
       for DIR in thumbs encoded-video profile; do
-        umount "/mnt/hdd/immich/$DIR" 2>/dev/null || true
+        umount "/mnt/raid/immich/$DIR" 2>/dev/null || true
       done
     '';
   in {
@@ -72,7 +72,7 @@
       enable = true;
       host = "0.0.0.0";
       openFirewall = true;
-      mediaLocation = "/mnt/hdd/immich";
+      mediaLocation = "/mnt/raid/immich";
       accelerationDevices = [
         "/dev/dri/renderD128"
       ];
@@ -89,7 +89,7 @@
       requires = ["immich-bind-mounts.service"];
       serviceConfig = {
         ReadWritePaths = [
-          "/mnt/hdd/samba/immich-images"
+          "/mnt/raid/samba/immich-images"
           "/var/lib/immich"
         ];
         SupplementaryGroups = [
@@ -102,7 +102,9 @@
 
     systemd.services.immich-bind-mounts = {
       description = "Bind-mount Immich thumbs/encoded-video/profile to SSD";
-      after = ["local-fs.target" "mnt-hdd.mount"];
+      after = ["local-fs.target" "mnt-raid.mount"];
+      requires = ["mnt-raid.mount"];
+      unitConfig.ConditionPathIsMountPoint = "/mnt/raid";
       before = ["immich-server.service"];
       wantedBy = ["multi-user.target"];
       path = [pkgs.util-linux pkgs.coreutils];
@@ -115,10 +117,10 @@
     };
 
     systemd.tmpfiles.rules = [
-      "d /mnt/hdd/samba/immich-images 0770 nic users - -"
-      "d /mnt/hdd/samba/immich-images/nic 0770 nic users - -"
-      "d /mnt/hdd/samba/immich-images/melio 0770 nic users - -"
-      "d /mnt/hdd/samba/immich-images/poldi 0770 nic users - -"
+      "d /mnt/raid/samba/immich-images 0770 nic users - -"
+      "d /mnt/raid/samba/immich-images/nic 0770 nic users - -"
+      "d /mnt/raid/samba/immich-images/melio 0770 nic users - -"
+      "d /mnt/raid/samba/immich-images/poldi 0770 nic users - -"
       "d /var/lib/immich/thumbs 0750 immich immich - -"
       "d /var/lib/immich/encoded-video 0750 immich immich - -"
       "d /var/lib/immich/profile 0750 immich immich - -"
@@ -133,11 +135,11 @@
     };
 
     services.restic.backups.immich = {
-      repository = "/mnt/hdd/restic/restic-immich";
+      repository = "/mnt/raid/restic/restic-immich";
       passwordFile = config.sops.secrets.RESTIC_PASSWORD.path;
       paths = [
-        "/mnt/hdd/immich"
-        "/mnt/hdd/samba/immich-images"
+        "/mnt/raid/immich"
+        "/mnt/raid/samba/immich-images"
         "/var/backup/postgresql"
         "/var/lib/immich"
       ];
@@ -155,8 +157,8 @@
     };
 
     systemd.services.restic-backups-immich = {
-      after = ["postgresqlBackup-immich.service" "message-board.service"];
-      requires = ["postgresqlBackup-immich.service"];
+      after = ["mnt-raid.mount" "postgresqlBackup-immich.service" "message-board.service"];
+      requires = ["mnt-raid.mount" "postgresqlBackup-immich.service"];
       wants = ["message-board.service"];
       onFailure = ["restic-backups-immich-failure.service"];
       serviceConfig = {
@@ -205,10 +207,10 @@
           local IMPORT_PATH="$3"
 
           # Check if library already exists (idempotent)
-          LIB_ID=$(curl -sf -H "x-api-key: $API_KEY" "$BASE/libraries" \
-            | jq -r --arg name "$NAME" '.[] | select(.name == $name) | .id')
+          LIB_MATCH=$(curl -sf -H "x-api-key: $API_KEY" "$BASE/libraries" \
+            | jq -c --arg name "$NAME" '[.[] | select(.name == $name)] | first // empty')
 
-          if [ -z "$LIB_ID" ]; then
+          if [ -z "$LIB_MATCH" ]; then
             echo "Creating external library '$NAME'..."
             LIB_ID=$(curl -sf -X POST \
               -H "x-api-key: $API_KEY" \
@@ -221,7 +223,18 @@
             fi
             echo "Library created: $LIB_ID"
           else
+            LIB_ID=$(echo "$LIB_MATCH" | jq -r .id)
             echo "Library '$NAME' already exists: $LIB_ID"
+            CURRENT_PATHS=$(echo "$LIB_MATCH" | jq -c '.importPaths // []')
+            EXPECTED_PATHS=$(jq -nc --arg path "$IMPORT_PATH" '[$path]')
+            if [ "$CURRENT_PATHS" != "$EXPECTED_PATHS" ]; then
+              echo "Updating import paths for library '$NAME' ($CURRENT_PATHS -> $EXPECTED_PATHS)..."
+              curl -sf -X PUT \
+                -H "x-api-key: $API_KEY" \
+                -H "Content-Type: application/json" \
+                -d "{\"name\":\"$NAME\",\"importPaths\":[\"$IMPORT_PATH\"]}" \
+                "$BASE/libraries/$LIB_ID" >/dev/null
+            fi
           fi
 
           # Trigger scan
@@ -230,9 +243,9 @@
           echo "Scan triggered for library $LIB_ID"
         }
 
-        setup_library "nic" "34948c21-a55d-4a97-b9cb-e1896cb5c0b0" "/mnt/hdd/samba/immich-images/nic"
-        setup_library "meli" "463efc62-b1f1-4e52-9e61-504e59464a5a" "/mnt/hdd/samba/immich-images/melio"
-        setup_library "poldi" "462beaa3-8d60-4227-befd-a1e530cba72d" "/mnt/hdd/samba/immich-images/poldi"
+        setup_library "nic" "34948c21-a55d-4a97-b9cb-e1896cb5c0b0" "/mnt/raid/samba/immich-images/nic"
+        setup_library "meli" "463efc62-b1f1-4e52-9e61-504e59464a5a" "/mnt/raid/samba/immich-images/melio"
+        setup_library "poldi" "462beaa3-8d60-4227-befd-a1e530cba72d" "/mnt/raid/samba/immich-images/poldi"
       '';
     };
 

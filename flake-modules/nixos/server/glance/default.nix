@@ -80,8 +80,7 @@ in {
                             hide-mountpoints-by-default = true;
                             mountpoints = {
                               "/".hide = false;
-                              "/mnt/hdd".hide = false;
-                              "/mnt/hdd2".hide = false;
+                              "/mnt/raid".hide = false;
                             };
                           }
                         ];

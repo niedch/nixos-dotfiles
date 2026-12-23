@@ -1,7 +1,7 @@
 {...}: {
   flake.modules.nixos.server-samba = {config, pkgs, ...}: let
     shareName = "share";
-    sharePath = "/mnt/hdd/samba";
+    sharePath = "/mnt/raid/samba";
   in {
     systemd.tmpfiles.rules = [
       "d ${sharePath} 0755 nic users - -"
@@ -35,6 +35,11 @@
       owner = "root";
       group = "root";
       mode = "0400";
+    };
+
+    systemd.services.samba-smbd = {
+      after = ["mnt-raid.mount"];
+      requires = ["mnt-raid.mount"];
     };
 
     systemd.services.samba-setup = {

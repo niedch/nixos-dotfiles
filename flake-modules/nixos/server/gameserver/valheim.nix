@@ -87,7 +87,7 @@
     # Back up the world save data. Reuses the shared RESTIC_PASSWORD secret
     # declared in the immich feature.
     services.restic.backups.valheim = {
-      repository = "/mnt/hdd/restic/restic-valheim";
+      repository = "/mnt/raid/restic/restic-valheim";
       passwordFile = config.sops.secrets.RESTIC_PASSWORD.path;
       paths = ["/var/lib/valheim"];
       initialize = true;
@@ -104,8 +104,9 @@
     };
 
     systemd.services.restic-backups-valheim = {
+      after = ["mnt-raid.mount" "message-board.service"];
+      requires = ["mnt-raid.mount"];
       wants = ["message-board.service"];
-      after = ["message-board.service"];
       onFailure = ["restic-backups-valheim-failure.service"];
       serviceConfig = {
         ExecStartPre = [postStarted];

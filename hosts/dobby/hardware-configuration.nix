@@ -28,16 +28,18 @@
     options = ["fmask=0022" "dmask=0022"];
   };
 
-  fileSystems."/mnt/hdd" = {
-    device = "/dev/disk/by-uuid/f3675b6a-d05d-4ca0-8d64-75f154d62444";
-    fsType = "ext4";
-    options = ["nofail"];
+  boot.swraid = {
+    enable = true;
+    mdadmConf = ''
+      MAILADDR root
+      ARRAY /dev/md0 metadata=1.2 UUID=29c9c52f:f72ca9b7:504cdd41:de604062
+      '';
   };
 
-  fileSystems."/mnt/hdd2" = {
-    device = "/dev/disk/by-uuid/600d06df-847e-4a3a-a020-bc3277d767fd";
+  fileSystems."/mnt/raid" = {
+    device = "/dev/disk/by-uuid/9dbf464d-904d-4b11-bbdb-548603708647";
     fsType = "ext4";
-    options = ["nofail"];
+    options = [ "nofail" ];
   };
 
   swapDevices = [

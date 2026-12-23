@@ -83,30 +83,17 @@
     {{ $secDisk = $fs.JSON.Float "#(mnt_point==/media/hdd).percent" }}
     {{ $secUsed = $fs.JSON.Int "#(mnt_point==/media/hdd).used" }}
     {{ $secSize = $fs.JSON.Int "#(mnt_point==/media/hdd).size" }}
-  {{ else if $fs.JSON.Exists "#(mnt_point==/mnt/hdd).percent" }}
-    {{ $secMount = "/mnt/hdd" }}
-    {{ $secDisk = $fs.JSON.Float "#(mnt_point==/mnt/hdd).percent" }}
-    {{ $secUsed = $fs.JSON.Int "#(mnt_point==/mnt/hdd).used" }}
-    {{ $secSize = $fs.JSON.Int "#(mnt_point==/mnt/hdd).size" }}
-  {{ end }}
-
-  {{ $hdd2Mount := "" }}
-  {{ $hdd2Disk := 0.0 }}
-  {{ $hdd2Used := 0 }}
-  {{ $hdd2Size := 0 }}
-  {{ if $fs.JSON.Exists "#(mnt_point==/mnt/hdd2).percent" }}
-    {{ $hdd2Mount = "/mnt/hdd2" }}
-    {{ $hdd2Disk = $fs.JSON.Float "#(mnt_point==/mnt/hdd2).percent" }}
-    {{ $hdd2Used = $fs.JSON.Int "#(mnt_point==/mnt/hdd2).used" }}
-    {{ $hdd2Size = $fs.JSON.Int "#(mnt_point==/mnt/hdd2).size" }}
+  {{ else if $fs.JSON.Exists "#(mnt_point==/mnt/raid).percent" }}
+    {{ $secMount = "/mnt/raid" }}
+    {{ $secDisk = $fs.JSON.Float "#(mnt_point==/mnt/raid).percent" }}
+    {{ $secUsed = $fs.JSON.Int "#(mnt_point==/mnt/raid).used" }}
+    {{ $secSize = $fs.JSON.Int "#(mnt_point==/mnt/raid).size" }}
   {{ end }}
 
   {{ $diskUsedGB := div ($diskUsed | toFloat) 1073741824.0 }}
   {{ $diskSizeGB := div ($diskSize | toFloat) 1073741824.0 }}
   {{ $secUsedGB := div ($secUsed | toFloat) 1073741824.0 }}
   {{ $secSizeGB := div ($secSize | toFloat) 1073741824.0 }}
-  {{ $hdd2UsedGB := div ($hdd2Used | toFloat) 1073741824.0 }}
-  {{ $hdd2SizeGB := div ($hdd2Size | toFloat) 1073741824.0 }}
 
   <div class="server">
     <div class="server-info">
@@ -258,7 +245,7 @@
                   <span class="color-subdue font-normal">({{ $disk | printf "%.0f" }}%)</span>
                 </div>
               </li>
-              {{ if gt $secDisk 0.0 }}
+              {{ if ne $secMount "" }}
                 <li class="flex">
                   <div class="size-h5">{{ $secMount }}</div>
                   <div class="value-separator"></div>
@@ -272,29 +259,12 @@
                   </div>
                 </li>
               {{ end }}
-              {{ if ne $hdd2Mount "" }}
-                <li class="flex">
-                  <div class="size-h5">{{ $hdd2Mount }}</div>
-                  <div class="value-separator"></div>
-                  <div class="color-highlight text-very-compact">
-                    {{ if ge $hdd2SizeGB 1000.0 }}
-                      {{ div $hdd2UsedGB 1024.0 | printf "%.1f" }} <span class="color-base size-h5">/</span> {{ div $hdd2SizeGB 1024.0 | printf "%.1f" }} <span class="color-base size-h5">TB</span>
-                    {{ else }}
-                      {{ $hdd2UsedGB | printf "%.0f" }} <span class="color-base size-h5">/</span> {{ $hdd2SizeGB | printf "%.0f" }} <span class="color-base size-h5">GB</span>
-                    {{ end }}
-                    <span class="color-subdue font-normal">({{ $hdd2Disk | printf "%.0f" }}%)</span>
-                  </div>
-                </li>
-              {{ end }}
             </ul>
           </div>
           <div class="progress-bar progress-bar-combined">
             <div class="progress-value{{ if ge $disk 85.0 }} progress-value-notice{{ end }}" style="--percent: {{ $disk }}"></div>
-            {{ if gt $secDisk 0.0 }}
+            {{ if ne $secMount "" }}
               <div class="progress-value{{ if ge $secDisk 85.0 }} progress-value-notice{{ end }}" style="--percent: {{ $secDisk }}"></div>
-            {{ end }}
-            {{ if ne $hdd2Mount "" }}
-              <div class="progress-value{{ if ge $hdd2Disk 85.0 }} progress-value-notice{{ end }}" style="--percent: {{ $hdd2Disk }}"></div>
             {{ end }}
           </div>
         </div>

@@ -16,9 +16,9 @@
 
     nixflix = {
       enable = true;
-      mediaDir = "/mnt/hdd2/media";
-      stateDir = "/mnt/hdd2/nixflix/.state";
-      downloadsDir = "/mnt/hdd2/downloads";
+      mediaDir = "/mnt/raid/media";
+      stateDir = "/mnt/raid/nixflix/.state";
+      downloadsDir = "/mnt/raid/downloads";
 
       postgres.enable = false;
 
@@ -147,22 +147,62 @@
       };
     };
 
-    systemd.services.seerr.environment.HOST = lib.mkForce "0.0.0.0";
-
     users.users.jellyfin.extraGroups = [
       "video"
       "render"
     ];
 
-    systemd.services.jellyfin.serviceConfig = {
-      SupplementaryGroups = [
-        "video"
-        "render"
-      ];
-      PrivateUsers = lib.mkForce false;
-      DeviceAllow = [
-        "/dev/dri/renderD128 rw"
-      ];
+    systemd.services = {
+      nixflix-setup-dirs = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
+
+      jellyfin = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+        serviceConfig = {
+          SupplementaryGroups = [
+            "video"
+            "render"
+          ];
+          PrivateUsers = lib.mkForce false;
+          DeviceAllow = [
+            "/dev/dri/renderD128 rw"
+          ];
+        };
+      };
+
+      prowlarr = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
+
+      qbittorrent = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
+
+      radarr = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
+
+      recyclarr = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
+
+      seerr = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+        environment.HOST = lib.mkForce "0.0.0.0";
+      };
+
+      sonarr = {
+        after = ["mnt-raid.mount"];
+        requires = ["mnt-raid.mount"];
+      };
     };
   };
 }
