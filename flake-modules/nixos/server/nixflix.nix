@@ -19,6 +19,7 @@
       mediaDir = "/mnt/raid/media";
       stateDir = "/mnt/raid/nixflix/.state";
       downloadsDir = "/mnt/raid/downloads";
+      serviceDependencies = ["mnt-raid.mount"];
 
       postgres.enable = false;
 
@@ -158,51 +159,18 @@
         requires = ["mnt-raid.mount"];
       };
 
-      jellyfin = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-        serviceConfig = {
-          SupplementaryGroups = [
-            "video"
-            "render"
-          ];
-          PrivateUsers = lib.mkForce false;
-          DeviceAllow = [
-            "/dev/dri/renderD128 rw"
-          ];
-        };
+      jellyfin.serviceConfig = {
+        SupplementaryGroups = [
+          "video"
+          "render"
+        ];
+        PrivateUsers = lib.mkForce false;
+        DeviceAllow = [
+          "/dev/dri/renderD128 rw"
+        ];
       };
 
-      prowlarr = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-      };
-
-      qbittorrent = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-      };
-
-      radarr = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-      };
-
-      recyclarr = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-      };
-
-      seerr = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-        environment.HOST = lib.mkForce "0.0.0.0";
-      };
-
-      sonarr = {
-        after = ["mnt-raid.mount"];
-        requires = ["mnt-raid.mount"];
-      };
+      seerr.environment.HOST = lib.mkForce "0.0.0.0";
     };
   };
 }
