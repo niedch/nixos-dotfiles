@@ -89,7 +89,7 @@
       name = "Parquet";
       description = "Portfolio performance and investment tracking";
       url = "https://app.parqet.com/p/64b6a3073306abbdfb6634ca";
-      sha256 = "sha256-YAAVyEp58SlCG7aci4PhYv+qNyaL2m17RV+OoJaqKAQ=";
+      sha256 = "sha256-aktp/Lwn4cJ+T+kyWcaW6gT0pNYPgEO1EhsmPDR1DVc=";
     }
     {
       name = "Autoscout24";

@@ -18,7 +18,6 @@
     dms-plugin-registry = { url = "github:duxlabs-dev/dux-plugin-registry"; inputs.nixpkgs.follows = "nixpkgs"; };
     dux-calendar   = { url = "github:duxlabs-dev/dux-calendar"; inputs.nixpkgs.follows = "nixpkgs"; };
     dux-greeter    = { url = "github:duxlabs-dev/dux-greeter";  inputs.nixpkgs.follows = "nixpkgs"; };
-    spicetify-nix  = { url = "github:Gerg-L/spicetify-nix";    inputs.nixpkgs.follows = "nixpkgs"; };
     screepy = { url = "github:erencanucarr/screepy";  inputs.nixpkgs.follows = "nixpkgs"; };
     nix-darwin     = { url = "github:nix-darwin/nix-darwin/master"; inputs.nixpkgs.follows = "nixpkgs"; };
     nix-homebrew   = { url = "github:zhaofengli/nix-homebrew"; };
