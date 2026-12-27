@@ -13,7 +13,7 @@
       desktop-rclone
       desktop-samba-mount
       desktop-lazy
-      desktop-proton
+      # desktop-proton
       desktop-localsend
     ];
 
