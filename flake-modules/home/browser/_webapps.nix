@@ -101,7 +101,7 @@
       name = "ICloud";
       description = "Apple cloud storage and web services";
       url = "https://www.icloud.com/";
-      sha256 = "sha256-O+rCyHdWrOmbxHS5dQoJQRJntODA1fptQq06fREMEOc=";
+      sha256 = "sha256-Duqozq8E2otSYZ2HLy67hZgk3Jn7ecFsM7bXBJObHKs=";
     }
     {
       name = "Schwab";
