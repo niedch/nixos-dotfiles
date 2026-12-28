@@ -114,7 +114,7 @@
       name = "Grok";
       description = "Conversational AI assistant by xAI";
       url = "https://grok.com/";
-      sha256 = "sha256-2HzWUXEiSN98X+AyNIJS9SuqwUvxfXs84cPFx6FjR44=";
+      sha256 = "sha256-ibPi55ymzDjgfyKTI0MQnE3QC1DTEbBpFFtw2fXruUY=";
       faviconDomain = "grok.com";
     }
     {
