@@ -33,7 +33,7 @@ Hosts compose features by name. Each host is a top-level module in `flake-module
 
 - `modules` lists NixOS features (by name) plus the host-local `../../hosts/<host>` module (hardware configuration, power tuning).
 - `home` references a home-manager profile bundle (`home-desktop` or `home-server`).
-- `raspberry-pi` deliberately selects individual `common-*` features rather than the `common` bundle (it omits docker, binfmt, glances, lunix, syncthing).
+- `raspberry-pi` deliberately selects individual `common-*` features rather than the `common` bundle (it omits docker, binfmt, lunix, syncthing).
 
 ### Darwin (macOS) Host
 

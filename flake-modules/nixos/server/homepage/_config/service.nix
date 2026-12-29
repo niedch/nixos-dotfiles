@@ -200,7 +200,7 @@
             type = "glances";
             url = "http://127.0.0.1:61208";
             metric = "info";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -214,7 +214,7 @@
                 type = "glances";
                 url = "http://127.0.0.1:61208";
                 metric = "fs:/";
-                version = 4;
+                version = 5;
               };
             };
           }
@@ -226,7 +226,7 @@
                 type = "glances";
                 url = "http://127.0.0.1:61208";
                 metric = "fs:/mnt/raid";
-                version = 4;
+                version = 5;
               };
             };
           }
@@ -244,7 +244,7 @@
             type = "glances";
             url = "http://rpi:61208";
             metric = "info";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -256,7 +256,7 @@
             type = "glances";
             url = "http://rpi:61208";
             metric = "fs:/";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -272,7 +272,7 @@
             type = "glances";
             url = "http://rpi2:61208";
             metric = "info";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -284,7 +284,7 @@
             type = "glances";
             url = "http://rpi2:61208";
             metric = "fs:/";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -300,7 +300,7 @@
             type = "glances";
             url = "http://laptop:61208";
             metric = "info";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -312,7 +312,7 @@
             type = "glances";
             url = "http://laptop:61208";
             metric = "fs:/";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -328,7 +328,7 @@
             type = "glances";
             url = "http://desktop:61208";
             metric = "info";
-            version = 4;
+            version = 5;
           };
         };
       }
@@ -342,7 +342,7 @@
                 type = "glances";
                 url = "http://desktop:61208";
                 metric = "fs:/";
-                version = 4;
+                version = 5;
               };
             };
           }
@@ -354,7 +354,7 @@
                 type = "glances";
                 url = "http://desktop:61208";
                 metric = "fs:/media/hdd";
-                version = 4;
+                version = 5;
               };
             };
           }

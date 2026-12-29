@@ -9,6 +9,8 @@
       };
       extraArgs = [
         "--webserver"
+        "-B"
+        "0.0.0.0"
       ];
     };
   };
