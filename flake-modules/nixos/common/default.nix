@@ -11,7 +11,6 @@
       common-message-board-client
       common-unfree
       common-glances
-      common-lunix
     ];
 
     sops.enable = lib.mkDefault true;
