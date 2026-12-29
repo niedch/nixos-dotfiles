@@ -19,7 +19,6 @@
       inputs.nixflix.nixosModules.default
       config.flake.modules.nixos.server-homepage
       config.flake.modules.nixos.server-nixflix
-      config.flake.modules.nixos.server-gittea
       config.flake.modules.nixos.server-deploy-nodes
       config.flake.modules.nixos.server-cockpit
       config.flake.modules.nixos.server-paperless
