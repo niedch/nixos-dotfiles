@@ -126,18 +126,6 @@
           };
         };
       }
-      {
-        Gitea = {
-          icon = "gitea.png";
-          href = "http://dobby:3000";
-          description = "Self-hosted Git Service";
-          widget = {
-            type = "gitea";
-            url = "http://127.0.0.1:3000";
-            key = "{{HOMEPAGE_VAR_GITEA_KEY}}";
-          };
-        };
-      }
     ];
   }
   {
