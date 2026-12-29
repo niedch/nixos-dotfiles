@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.server-glance-speedtest-tracker = {...}: {
+  flake.modules.nixos.server-homepage-speedtest-tracker = {...}: {
     disabledModules = ["services/web-apps/speedtest-tracker.nix"];
 
     services.speedtest-tracker = {

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.server-glance-prometheus = {...}: {
+  flake.modules.nixos.server-homepage-prometheus = {...}: {
     services.prometheus = {
       enable = true;
       port = 9090;

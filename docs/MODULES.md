@@ -47,7 +47,7 @@ A bundle is a feature whose only job is to import other features by name (and op
 
 `import-tree` auto-imports every `.nix` file under `flake-modules/`, except:
 
-- paths containing `/_` (helpers, assets, templates — e.g. `glance/_widgets/`, `glance/_templates/`)
+- paths containing `/_` (helpers, assets, templates — e.g. `_lib/`, `home/browser/_webapps.nix`)
 - files ending in `.pkg.nix` (package functions — e.g. `mux-session.pkg.nix`)
 
 `flake-modules/_lib` is imported explicitly in `flake.nix`; it declares the `flake.modules` option and the `mkNixosSystem` host builder.

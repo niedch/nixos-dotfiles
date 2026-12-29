@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.server-glance-message-board = {pkgs, ...}: let
+  flake.modules.nixos.server-homepage-message-board = {pkgs, ...}: let
     python = pkgs.python3.withPackages (ps: [ps.fastapi ps.uvicorn]);
 
     mainScript = pkgs.writeTextFile {

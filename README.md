@@ -8,7 +8,7 @@ Multi-host NixOS configuration organized with the [dendritic pattern](https://gi
 |---------------|----------------------|-----------|--------------|------------------------------------------------------------------------------|
 | `desktop`     | Physical             | `desktop` | Limine       | Hyprland + Dux/DMS shell, NVIDIA, Windows dual-boot, Steam, virt-manager     |
 | `laptop`      | Dell Precision 5530  | `laptop`  | Limine       | Hyprland + Dux/DMS, NVIDIA (legacy), TLP power tuning                        |
-| `dobby`       | Server               | `dobby`   | systemd-boot | Immich, Nixflix, Samba, Gitea, Cockpit, gameserver, Glance dashboard, harmonia cache, GitHub runner |
+| `dobby`       | Server               | `dobby`   | systemd-boot | Immich, Nixflix, Samba, Gitea, Cockpit, gameserver, Homepage dashboard, harmonia cache, GitHub runner |
 | `raspberry-pi`| Physical (aarch64)   | `rpi`     | extlinux     | Homebridge, minimal SSH                                                      |
 | `macbook`     | Apple Silicon        | `macbook` | iBoot/macOS  | nix-darwin, nix-homebrew, Ghostty, Touch ID sudo, CLI tools                   |
 
@@ -49,7 +49,7 @@ flake-modules/                # auto-imported flake-parts tree — every file is
   nixos/                      #   system features
     common/                   #     shared by most hosts (bundle name: `common`)
     desktop/                  #     desktop-only (bundle name: `desktop`)
-    server/                   #     server-only + gameserver/ + glance/ + homebridge/
+    server/                   #     server-only + gameserver/ + homepage/ + homebridge/
   home/                       #   home-manager features
     darwin.nix                #     `home-darwin` profile bundle
     desktop.nix               #     `home-desktop` profile bundle
