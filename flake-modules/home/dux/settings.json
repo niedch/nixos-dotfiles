@@ -1,6 +1,9 @@
 {
   "currentThemeName": "custom",
   "customThemeFile": "/home/nic/.config/dms/koyagani-theme.json",
+  "screenPreferences": {
+    "wallpaper": []
+  },
   "motionDuration": 0,
   "blurBorderEnabled": true,
   "useAutoLocation": true,
@@ -11,9 +14,7 @@
       "id": "dock",
       "name": "Dock",
       "enabled": false,
-      "screenPreferences": [
-        "all"
-      ],
+      "screenPreferences": ["all"],
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
@@ -85,9 +86,7 @@
   "currentThemeCategory": "custom",
   "matugenScheme": "scheme-neutral",
   "popupTransparency": 0.8,
-  "dmsWindowsFloatingSeeded": [
-    "hyprland"
-  ],
+  "dmsWindowsFloatingSeeded": ["hyprland"],
   "density": "comfortable",
   "interfaceStyle": "classic",
   "blurEnabled": true,
@@ -139,18 +138,13 @@
             "device": "cpu",
             "graph": false,
             "on": true,
-            "vals": [
-              "usage",
-              "temp"
-            ]
+            "vals": ["usage", "temp"]
           },
           {
             "device": "memory",
             "graph": false,
             "on": true,
-            "vals": [
-              "used"
-            ]
+            "vals": ["used"]
           }
         ],
         "style": "icon"
@@ -313,9 +307,7 @@
         "controlCenterButton",
         "battery"
       ],
-      "screenPreferences": [
-        "all"
-      ],
+      "screenPreferences": ["all"],
       "scrollEnabled": true,
       "scrollXBehavior": "focusWindow",
       "scrollYBehavior": "workspace",
