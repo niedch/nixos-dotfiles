@@ -29,6 +29,7 @@
           go
           cargo
           rustc
+          rust-analyzer
           python3
           vscode-langservers-extracted
         ];

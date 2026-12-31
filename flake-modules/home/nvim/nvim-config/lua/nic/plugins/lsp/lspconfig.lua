@@ -32,6 +32,8 @@ return {
 				},
 			})
 
+			vim.lsp.enable("rust_analyzer")
+
 			vim.diagnostic.config({
 				signs = {
 					text = {
